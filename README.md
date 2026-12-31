@@ -45,12 +45,12 @@ tui-test                            # Real-PTY E2E tests (Phase 4+)
 
 ### Track A — Core & Cross-Platform Baseline
 
-#### [ ] Phase 0 — Repo Hygiene & v2 Baseline
+#### [x] Phase 0 — Repo Hygiene & v2 Baseline
 - [x] Tag legacy v1 state as `v1.0.0` and branch `v2-prep`
 - [x] Remove generated static phpDoc HTML/CSS assets (if present), confirm sole authorship, and verify MIT `LICENSE`
-- [ ] Modernize `composer.json` (`"php": "^8.3"`, zero runtime dependencies), `phpstan.neon` (level 8+), and `phpunit.xml.dist`
-- [ ] Publish `README.md` roadmap and open Track B milestones as GitHub Issues
-- [ ] **Exit gate:** `composer validate --strict`, PHPStan level 8+, and PHPUnit 12 pass on PHP 8.3
+- [x] Modernize `composer.json` (`"php": "^8.3"`, zero runtime dependencies), `phpstan.neon` (level 8+), and `phpunit.xml.dist`
+- [x] Publish `README.md` roadmap and open Track B milestones as GitHub Issues
+- [x] **Exit gate:** `composer validate --strict`, PHPStan level 8+, and PHPUnit 12 pass on PHP 8.3
 
 #### [ ] Phase 1 — Layered Core, Capabilities & Width
 - [ ] Define `OutputInterface`, `InputInterface`, and `Renderable` contracts

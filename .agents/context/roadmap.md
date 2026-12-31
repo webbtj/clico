@@ -17,7 +17,7 @@ Paired with the public `## Roadmap` section in `README.md`. Execute **one** item
 
 | Track | Phase | Focus | Status |
 | --- | --- | --- | --- |
-| Track A | Phase 0 | Repo Hygiene & v2 Baseline (`A0.1`–`A0.5`) | In progress (`A0.1`–`A0.2` complete) |
+| Track A | Phase 0 | Repo Hygiene & v2 Baseline (`A0.1`–`A0.5`) | Complete (`A0.1`–`A0.5`) |
 | Track A | Phase 1 | Layered Core, Capabilities & Width (`A1.1`–`A1.7`) | Not started |
 | Track A | Phase 2 | Line-Based `Ask` Prompt (`A2.1`–`A2.4`) | Not started |
 | Track A | Phase 3 | `CursorGuard`, `LiveLine`, `ProgressBar` & `Spinner` (`A3.1`–`A3.5`) | Not started |
@@ -36,9 +36,9 @@ Paired with the public `## Roadmap` section in `README.md`. Execute **one** item
 ### Phase 0 — Repo Hygiene & v2 Baseline
 - [x] **A0.1** — Preserve v1 baseline at tag `v1.0.0` and develop v2 on branch `v2-prep`. Completion notes (2026-12-31): tag `v1.0.0` points at `69b1c06` (same as `origin/master`); branch `v2-prep` tracks `origin/v2-prep`. The tag is local only until separately approved for push.
 - [x] **A0.2** — Remove generated static phpDoc HTML/CSS assets (if present), confirm sole authorship, and verify MIT `LICENSE`. Completion notes (2026-12-31): removed the generated phpDocumentor `docs/` tree (415 tracked files); Git history shows one author under two identities (`TJ Webb <twebb@twebb2019.local>` for v1 commits, `webbtj <webb.tj@gmail.com>` for v2 commits); replaced the GPL-3.0 `license` file with an MIT `LICENSE` matching `composer.json` and `README.md`.
-- **A0.3** — Modernize `composer.json` (`"php": "^8.3"`, zero runtime dependencies), `phpstan.neon` (level 8+, `phpVersion: 80300`), and `phpunit.xml.dist`.
-- **A0.4** — Establish public `README.md` overview, requirements, and two-track roadmap.
-- **A0.5** — **Exit gate:** `composer validate --strict`, PHPStan level 8+, and PHPUnit 12 pass on PHP 8.3.
+- [x] **A0.3** — Modernize `composer.json` (`"php": "^8.3"`, zero runtime dependencies), `phpstan.neon` (level 8+, `phpVersion: 80300`), and `phpunit.xml.dist`. Completion notes (2026-12-31): `composer validate --strict` passes and `composer.json` requires only `php: ^8.3`; `phpstan.neon` sets level 8 and `phpVersion: 80300`; `phpunit.xml.dist` validates against the PHPUnit 12 schema. Full PHPStan/PHPUnit execution remains part of the `A0.5` exit gate because `tests/` must exist first.
+- [x] **A0.4** — Establish public `README.md` overview, requirements, and two-track roadmap. Completion notes (2026-12-31): README overview, requirements, verification commands, and two-track roadmap are published on `v2-prep`; opened public GitHub Issues #1–#6 for Track B Phases 5–10, each labeled `enhancement` with its phase checklist.
+- [x] **A0.5** — **Exit gate:** `composer validate --strict`, PHPStan level 8+, and PHPUnit 12 pass on PHP 8.3. Completion notes (2026-12-31): removed legacy v1 `src/` classes (preserved at tag `v1.0.0`), kept `src/` ready for Phase 1, and added `tests/BaselineTest.php`; `composer validate --strict`, PHPStan level 8+, and PHPUnit 12 pass on PHP 8.3 (plus PHP 8.4/8.5 spot checks).
 
 ### Phase 1 — Layered Core, Capabilities & Width
 - **A1.1** — `OutputInterface`, `InputInterface`, and `Renderable` contracts (`Depends on: A0.5, A1.3, A1.4`).
@@ -116,3 +116,5 @@ Paired with the public `## Roadmap` section in `README.md`. Execute **one** item
 | Date | Source Item | Affected ID(s) | Adjustment Made |
 | --- | --- | --- | --- |
 | 2026-12-30 | Local Lab / Dev Environment | `A4.1`–`A4.4`, `B8.1`, `B8.3`, L4 shorthand | Dropped the local UTM Windows VM setup; Windows/ConPTY verification now runs on GitHub Actions `windows-latest` CI with `tui-test` trace & SVG screenshot artifacts. |
+| 2026-12-31 | A0.4 | `B5.1`–`B10.4` | Opened tracking issues #1–#6 for Track B Phases 5–10; each issue carries its phase checklist. |
+| 2026-12-31 | A0.5 | `A1.1`–`A1.7` | Removed legacy v1 `src/` (preserved at tag `v1.0.0`) and added a baseline test; Phase 0 exit gate passes, unblocking Phase 1. |

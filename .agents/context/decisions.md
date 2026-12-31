@@ -8,6 +8,7 @@ All entries below are settled project decisions. Do not silently contradict them
 - **Unicode width (no `ext-mbstring`):** Single deterministic pure-PHP `UnicodeWidth` range table with an ASCII fast path (strings with all bytes `< 0x80` return `strlen()`). Never mix `mb_strwidth()` with a pure-PHP fallback (avoids silent width drift). `ext-mbstring` may only appear under `"suggest"` if non-UTF-8 encoding conversion is ever added later.
 - **Explicit non-goal:** No `argv`/flag parsing or shell autocompletion. Keep Clico focused on terminal I/O, styling, prompts, animations, and layout.
 - **Privacy & repo hygiene:** Keep work strictly on personal hardware/accounts (`webbtj/clico`, MIT license). Avoid Freebuff on confidential or client/third-party work due to Freebuff's ad/training data terms; fine on public `clico`.
+- **Legacy v1 source:** v1 classes (`Text`, `Table`, `Row`, `Column`) stay only at tag `v1.0.0` and are not carried into v2. `src/` starts empty for Phase 1, with a Phase 0 strict-typed baseline test under `tests/`.
 
 ## API Design Philosophy (Explicit-First, Opt-In Shorthand)
 - Prefer explicit, typed, IDE- and docblock-friendly APIs over magic methods or "cute" string syntax users must look up in a README.

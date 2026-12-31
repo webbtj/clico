@@ -4,6 +4,24 @@ Append concise dated handoff notes here at the end of every milestone (`what cha
 
 ---
 
+## 2026-12-31 — `A0.5` Phase 0 Exit Gate
+- **What changed:** Removed legacy v1 `src/` classes (`Text`, `Table`, `Row`, `Column`; preserved at tag `v1.0.0`) and added `src/.gitkeep` plus `tests/BaselineTest.php`. Recorded the decision in `.agents/context/decisions.md`, marked `A0.5` and Phase 0 complete in `README.md` / `.agents/context/roadmap.md`, and logged the downstream effect.
+- **Tests run:** `composer validate --strict`; PHPStan level 8+; PHPUnit 12 on PHP 8.3, 8.4, and 8.5.
+- **Downstream updates:** Phase 0 exit gate now passes, unblocking `A1.1`–`A1.7`.
+- **Next steps:** `A1.3` / `A1.4` then `A1.1` for Phase 1.
+
+## 2026-12-31 — `A0.4` Public Roadmap and Track B Issues
+- **What changed:** Confirmed the public README overview, requirements, verification commands, and two-track roadmap are on `v2-prep`. Opened six public GitHub Issues for Track B Phases 5–10: #1 Phase 5, #2 Phase 6, #3 Phase 7, #4 Phase 8, #5 Phase 9, #6 Phase 10; each is labeled `enhancement` and carries the phase checklist. Marked `A0.4` complete in `README.md` and `.agents/context/roadmap.md`, and logged the downstream issue links.
+- **Tests run:** None (GitHub issue creation and documentation only).
+- **Downstream updates:** Track B items `B5.1`–`B10.4` now map to issues #1–#6.
+- **Next steps:** `A0.5` — Phase 0 exit gate (`composer validate --strict`, PHPStan level 8+, and PHPUnit 12 passing on PHP 8.3).
+
+## 2026-12-31 — `A0.3` Baseline Config Verified
+- **What changed:** Verified `composer.json` (requires only `php: ^8.3`; PHPStan and PHPUnit in `require-dev`), `phpstan.neon` (level 8, `phpVersion: 80300`), and `phpunit.xml.dist` (valid against the PHPUnit 12 schema). No config file needed edits. Marked `A0.3` complete in `README.md` and `.agents/context/roadmap.md`.
+- **Tests run:** `composer validate --strict` passed; PHPUnit XSD schema check passed; PHPStan and PHPUnit fail only because `tests/` does not exist and v1 `src/` is not modernized yet (tracked by the `A0.5` exit gate).
+- **Downstream updates:** None.
+- **Next steps:** `A0.4` — publish the README roadmap and open Track B milestones as GitHub Issues.
+
 ## 2026-12-31 — `A0.2` Repo Hygiene, Authorship, and MIT License
 - **What changed:** Removed the generated phpDocumentor `docs/` tree (415 files), confirmed Git history shows one author (`TJ Webb` / `webbtj`), and replaced the GPL-3.0 `license` file with an MIT `LICENSE` matching `composer.json` and `README.md`. Marked `A0.2` complete in `README.md` and `.agents/context/roadmap.md`.
 - **Tests run:** Static checks only (`composer validate --strict`, file/tree checks, `git diff --check`). No code changed.
