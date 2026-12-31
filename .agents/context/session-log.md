@@ -1,0 +1,19 @@
+# Clico Session Log
+
+Append concise dated handoff notes here at the end of every milestone (`what changed / tests run / downstream updates / what's next`). Keep newest entries at the top.
+
+---
+
+## 2026-12-30 — Windows/ConPTY Verification Moved to GitHub Actions `windows-latest` CI
+- **What changed:** Dropped the local UTM Windows 11 VM lab setup. Windows/ConPTY verification now runs in GitHub Actions `windows-latest` CI, where `microsoft/tui-test` bundles ConPTY and uploads trace & SVG screenshot artifacts. Updated `Brewfile` (removed the UTM cask), `Makefile` (removed all Windows VM variables, targets, and help), `.gitignore`, `playground/README.md`, `README.md` Phase 4, `.agents/context/decisions.md`, `.agents/context/roadmap.md` (`A4.2`–`A4.4`, `B8.1`, `B8.3`, L4 shorthand, Status Summary), and `.agents/skills/implement-clico/SKILL.md`. Local macOS verification relies on `CLICO_FORCE_LEGACY_CONSOLE=1`, `CLICO_ASCII_ONLY=1`, `NO_COLOR=1`, `TERM=dumb`, `make term-terminal`, `make shell-pwsh`, and CRLF `BufferedInput` tests.
+- **Tests run:** `make -n help`, `make help` (tab check).
+- **Downstream updates:** Deleted the local Windows VM lab scripts and build output, plus the hosted Windows ISO and empty VM folder (kept `~/clico-lab/backups/`).
+- **Next steps:** Proceed with `A0.1` and the remaining Track A items.
+
+## 2026-12-29 — Project Directory Layout & Local Freebuff Install Updated
+- **What changed:** Updated documentation across `Pre-Track-A Local Setup Guide.md`, `Terminal & Shell Lab Setup Guide.md`, `Makefile`, `.agents/context/decisions.md`, and `.agents/context/session-log.md` to reflect the actual layout (`~/Projects/personal/clico/` holds the two setup runbook `.md` files in place; the cloned Git repo sits inside at `~/Projects/personal/clico/clico/`) and local `freebuff` installation inside `.local-lab/npm` (with `NPM_CONFIG_CACHE` in `.local-lab/cache/npm` and `.local-lab/npm/bin` scoped via `.envrc`).
+- **Tests run:** None yet (repo setup / pre-Track-A stage).
+- **Downstream updates:** `~/clico-lab/` stays separate at Tier 2 (outside the repo and guest mounts).
+- **Next steps:**
+  1. Run `~/Projects/personal/clico/pre-track-a.md` and `~/Projects/personal/clico/terminal-lab.md` sequentially from `~/Projects/personal/clico/`.
+  2. Invoke `implement-clico` starting at `A0.1` inside `~/Projects/personal/clico/clico/`.

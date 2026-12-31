@@ -1,0 +1,118 @@
+# Clico v2 — Detailed Implementation Roadmap & Task Specs
+
+Paired with the public `## Roadmap` section in `README.md`. Execute **one** item at a time using `.agents/skills/implement-clico/SKILL.md`.
+
+**Test-layer shorthand used on every item below:**
+- **Static:** `composer validate --strict`, `vendor/bin/phpstan analyse --memory-limit=512M` (level 8+, `phpVersion: 80300`), `declare(strict_types=1);`, I/O isolation scan (no `echo`/`fwrite`/`fgets`/`getenv()` in `Style/`, `Theme/`, `Layout/`, `Components/`), no `mb_*` width calls, no private/internal notes or confidential references in public files.
+- **L1 (Unit):** PHPUnit 12 (`vendor/bin/phpunit` on PHP 8.3; plus spot checks on `/opt/homebrew/opt/php@8.4/bin/php` and `/opt/homebrew/opt/php@8.5/bin/php` where noted).
+- **L2 (Fallback/Alpine):** Deterministic overrides (`CLICO_FORCE_LEGACY_CONSOLE=1`, `CLICO_ASCII_ONLY=1`, `NO_COLOR=1`, `TERM=dumb`, piped `| cat`) and/or ephemeral `php:8.3-cli-alpine` container confirming `ext-mbstring` is absent.
+- **L3 (PTY E2E):** Standalone `microsoft/tui-test` CLI against `tests/fixtures/*.php`. Items in Phases 0–3 mark L3 as `DEFERRED (Phase 4)` until `A4.1`–`A4.2` land; items in Phase 4+ require L3 immediately.
+- **L4 (CI / Manual):** GitHub Actions matrix (`ubuntu-latest`, `macos-latest`, `windows-latest` × PHP 8.3–8.5, optional experimental 8.6) with `tui-test` trace & SVG screenshot artifacts, and/or manual terminal checks (`Terminal.app`, OrbStack GUI terminals). Windows/ConPTY runs on `windows-latest` CI.
+
+> **Dependency order note:** Implement **`A1.3`** enums and **`A1.4`** `Capabilities` before or alongside **`A1.1`** contracts so interfaces import real types (`ColorDepth`, `Verbosity`, `Capabilities`) without stubs.
+
+---
+
+## Status Summary
+
+| Track | Phase | Focus | Status |
+| --- | --- | --- | --- |
+| Track A | Phase 0 | Repo Hygiene & v2 Baseline (`A0.1`–`A0.5`) | Not started |
+| Track A | Phase 1 | Layered Core, Capabilities & Width (`A1.1`–`A1.7`) | Not started |
+| Track A | Phase 2 | Line-Based `Ask` Prompt (`A2.1`–`A2.4`) | Not started |
+| Track A | Phase 3 | `CursorGuard`, `LiveLine`, `ProgressBar` & `Spinner` (`A3.1`–`A3.5`) | Not started |
+| Track A | Phase 4 | `tui-test` E2E & Cross-Platform CI (`A4.1`–`A4.4`; Windows/ConPTY on `windows-latest` CI) | Not started |
+| Track B | Phase 5 | Themes, `Span`/`TagParser`, Callouts & Verbosity (`B5.1`–`B5.4`) | Planned |
+| Track B | Phase 6 | Flow Layout, `Box`, `Table`, Widgets & `ProgressBar` Ergonomics (`B6.1`–`B6.5`) | Planned |
+| Track B | Phase 7 | Inline Multi-Line `Region` (`B7.1`–`B7.2`) | Planned |
+| Track B | Phase 8 | Raw-Mode Prompts, `Password`, `Form` & Timeouts (`B8.1`–`B8.4`) | Planned |
+| Track B | Phase 9 | Positioned TUI: `Block`, `Tabs`, `Menus`, `SelectableTable` (`B9.1`–`B9.6`) | Planned |
+| Track B | Phase 10 | Pluggable Syntax Highlighting (`B10.1`–`B10.4`) | Planned |
+
+---
+
+## Track A — Core & Cross-Platform Baseline
+
+### Phase 0 — Repo Hygiene & v2 Baseline
+- **A0.1** — Preserve v1 baseline at tag `v1.0.0` and develop v2 on branch `v2-prep`.
+- **A0.2** — Remove generated static phpDoc HTML/CSS assets (if present), confirm sole authorship, and verify MIT `LICENSE`.
+- **A0.3** — Modernize `composer.json` (`"php": "^8.3"`, zero runtime dependencies), `phpstan.neon` (level 8+, `phpVersion: 80300`), and `phpunit.xml.dist`.
+- **A0.4** — Establish public `README.md` overview, requirements, and two-track roadmap.
+- **A0.5** — **Exit gate:** `composer validate --strict`, PHPStan level 8+, and PHPUnit 12 pass on PHP 8.3.
+
+### Phase 1 — Layered Core, Capabilities & Width
+- **A1.1** — `OutputInterface`, `InputInterface`, and `Renderable` contracts (`Depends on: A0.5, A1.3, A1.4`).
+- **A1.2** — `StreamOutput`, `StreamInput`, `BufferedOutput`, and `BufferedInput`.
+- **A1.3** — `ColorDepth`, `OutputTarget`, and `Verbosity` enums.
+- **A1.4** — `Capabilities` with precedence rules and deterministic test env overrides.
+- **A1.5** — Pure-PHP `UnicodeWidth` (no `ext-mbstring`) and `AnsiString` (`strip`, `width`, `wrap`, `pad`, `truncate`).
+- **A1.6** — Immutable `Color`, `Style`, and `AnsiRenderer` with `ColorDepth` downgrades.
+- **A1.7** — Thin typed `Clico` facade (no magic `__call`) and Phase 1 unit + Alpine checks.
+
+### Phase 2 — Line-Based `Ask` Prompt
+- **A2.1** — `Components/Ask.php` and `$clico->ask(...)` facade shortcut using `fgets()` behind `InputInterface`.
+- **A2.2** — Numbered choices returning 0-based `int` index and `allowCustom` free text returning `string`.
+- **A2.3** — CRLF normalization, validation retry loop, defaults, EOF/non-TTY behavior, and `$timeoutSeconds` hook.
+- **A2.4** — **Exit gate:** `BufferedInput` tests cover text, choices, numeric precedence, retries, CRLF, defaults, and EOF/non-TTY.
+
+### Phase 3 — `CursorGuard`, `LiveLine`, `ProgressBar` & `Spinner`
+- **A3.1** — `CursorGuard` (`\033[?25l` / `\033[?25h` cleanup in `finally`, shutdown, `SIGINT` / Windows ctrl handler, double-restore guard).
+- **A3.2** — `LiveLine` (VT100 `\r\033[2K`, legacy `\r` right-padded spaces, non-TTY fallback, `hrtime(true)` throttling, `width() - 1` truncation).
+- **A3.3** — `ProgressBar` (`advance()`, `setCurrent()`, `finish()`, Unicode/ASCII bars, non-TTY milestone lines).
+- **A3.4** — `Spinner` (Braille + ASCII defaults, custom frames/speeds, validation, 20 ms clamp, `tick()`, optional `pcntl_fork()` `spin()`).
+- **A3.5** — **Exit gate:** Unit tests cover fallback modes, narrow truncation, validation errors, speed clamping, and cursor restoration.
+
+### Phase 4 — Real-PTY E2E (`tui-test`) & Cross-Platform CI
+- **A4.1** — Runnable PTY fixtures in `tests/fixtures/`.
+- **A4.2** — `tui-test` suite verifying real-PTY output and cursor restoration, including `windows-latest` CI with `tui-test` trace & SVG screenshot artifacts.
+- **A4.3** — GitHub Actions workflow (`ubuntu-latest`, `macos-latest`, `windows-latest` × PHP `8.3`–`8.5`, optional `8.6`) with trace & SVG screenshot artifact uploads.
+- **A4.4** — **Exit gate:** Cross-platform CI green (including `windows-latest` ConPTY with trace & SVG screenshot artifacts) and Track A release baseline verified.
+
+---
+
+## Track B — Rich Components & Interactive TUI
+
+### Phase 5 — Themes, Optional `TagParser`, Callouts & Verbosity (`B5.1`–`B5.4`)
+- **B5.1** — `Theme`, `DefaultTheme`, `MinimalTheme`, `HighContrastTheme`.
+- **B5.2** — Typed `Span` primary API + opt-in stack-based `TagParser` (`\<tag>` escaping).
+- **B5.3** — Full `Verbosity::Silent(-2)..Debug(3)` and `OutputTarget::Auto` `STDERR` routing.
+- **B5.4** — Semantic callouts & OSC-8 hyperlinks with plain-text fallback.
+
+### Phase 6 — Flow Layout, `Box`, `Table`, Widgets & `ProgressBar` Ergonomics (`B6.1`–`B6.5`)
+- **B6.1** — Layout value objects (`BorderStyle`, `BorderChars`, `Padding`, `Alignment`, `Overflow`, `Row`, `Column`).
+- **B6.2** — Flow-layout `Box` component.
+- **B6.3** — ANSI-aware static `Table` with column-width solver.
+- **B6.4** — Static widgets (`Sparkline`, `BarChart`, counters, gauges).
+- **B6.5** — `ProgressBar` ergonomics (`iterate()`, `$resumeAt`, `ProgressSnapshot` callable primary + opt-in `ProgressFormat::template()`).
+
+### Phase 7 — Inline Multi-Line `Region` (`B7.1`–`B7.2`)
+- **B7.1** — Stacked scrollback `Region` without alternate screen buffer.
+- **B7.2** — Atomic multi-line clearing/redrawing and `pauseAll()` / `resumeAll()`.
+
+### Phase 8 — Raw-Mode Prompts, `Password`, `Form` Wizard & Unified Timeouts (`B8.1`–`B8.4`)
+- **B8.1** — `RawTerminalDriverInterface`, `Key`, `KeyDecoder`, `SttyDriver`, Windows driver/polling shim (verified on `windows-latest` CI via `tui-test` trace & SVG screenshot artifacts), `BufferedKeyDriver`.
+- **B8.2** — Raw-mode prompts (`Select`, `Search`, `MultiSelect`, `Confirm`, `Number`, `Textarea`, `Autocomplete` / `FilePath`).
+- **B8.3** — `Password` masked input (throws `MaskedInputUnavailableException` if echo cannot be hidden; verified on `windows-latest` CI via `tui-test` trace & SVG screenshot artifacts).
+- **B8.4** — `Form` wizard (default `backKeys: [Key::Escape]`) and unified input timeouts.
+
+### Phase 9 — Positioned TUI (`B9.1`–`B9.6`)
+- **B9.1** — Alternate screen opt-in on `CursorGuard` + `Position`, `Size`, `VerticalAlignment`.
+- **B9.2** — Positioned `Block`, `Size`, `Row`/`Column`, dirty-line diff renderer.
+- **B9.3** — Live dashboard widgets & `SelectableTable`.
+- **B9.4** — `Tabs` with numbered-choice fallback.
+- **B9.5** — `Menu` & `MenuItem` (`shortcut:` explicit primary, `parseMnemonics: true` / `fromLabel('&File')` opt-in).
+- **B9.6** — Terminal resize handling (`SIGWINCH` + polling fallback) and optional SGR mouse layer.
+
+### Phase 10 — Pluggable Syntax Highlighting (`B10.1`–`B10.4`)
+- **B10.1** — `HighlighterInterface` + base token state machine mapped to `Theme` tokens.
+- **B10.2** — 10a: `PHP`, `JSON`, `Bash`, `YAML`, `SQL`.
+- **B10.3** — 10b: `HTML`, `JavaScript`, `TypeScript`.
+- **B10.4** — 10c: `Python`, `Rust`, `Go`, `C`, `C++`, `C#`.
+
+---
+
+## Downstream Adjustments Log
+
+| Date | Source Item | Affected ID(s) | Adjustment Made |
+| --- | --- | --- | --- |
+| 2026-12-30 | Local Lab / Dev Environment | `A4.1`–`A4.4`, `B8.1`, `B8.3`, L4 shorthand | Dropped the local UTM Windows VM setup; Windows/ConPTY verification now runs on GitHub Actions `windows-latest` CI with `tui-test` trace & SVG screenshot artifacts. |

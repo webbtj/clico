@@ -1,1 +1,34 @@
-build
+# Dependencies & local PHP tools
+/vendor/
+/composer.phar
+/composer.lock
+
+# Isolated local lab state
+/.local-lab/
+*.iso
+
+# Local environment overrides & secrets
+.envrc
+.env
+.env.*
+!.env.example
+
+# Test & static-analysis caches
+/.phpunit.cache/
+.phpunit.result.cache
+/coverage/
+/phpstan.neon.local
+
+# Real-PTY E2E artifacts
+/traces/
+*.html
+
+# OS & editor clutter
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+
+# Uncomment to keep shared agent context local instead of committing:
+# .agents/context/

@@ -1,0 +1,22 @@
+#cloud-config
+# Declarative OrbStack machine config for `clico-ubuntu`
+# Usage: orb create ubuntu clico-ubuntu -c lab/orbstack/ubuntu.yaml
+
+package_update: true
+package_upgrade: false
+
+packages:
+  - php-cli
+  - tmux
+  - fish
+  - git
+  - curl
+  - ca-certificates
+
+runcmd:
+  - |
+    for pkg in ptyxis konsole foot gnome-terminal xterm qemu-guest-agent; do
+      DEBIAN_FRONTEND=noninteractive apt-get install -y "$pkg" || echo "SKIPPED/UNAVAILABLE: $pkg"
+    done
+  - php -v | head -n 1 > /etc/clico-php-version.txt
+  - echo "clico-ubuntu provisioning complete" > /etc/clico-provisioned.txt
