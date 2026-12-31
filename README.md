@@ -40,13 +40,13 @@ tui-test                            # Real-PTY E2E tests (Phase 4+)
 
 | Track | Phases | Focus | Status |
 | --- | --- | --- | --- |
-| **Track A** | Phases 0–4 | Core architecture, line prompts, animations & cross-platform CI | Not started |
+| **Track A** | Phases 0–4 | Core architecture, line prompts, animations & cross-platform CI | In progress |
 | **Track B** | Phases 5–10 | Themes, layout, raw-mode prompts, TUI widgets & syntax highlighting | Planned |
 
 ### Track A — Core & Cross-Platform Baseline
 
 #### [ ] Phase 0 — Repo Hygiene & v2 Baseline
-- [ ] Tag legacy v1 state as `v1.0.0` and branch `v2-prep`
+- [x] Tag legacy v1 state as `v1.0.0` and branch `v2-prep`
 - [ ] Remove generated static phpDoc HTML/CSS assets (if present), confirm sole authorship, and verify MIT `LICENSE`
 - [ ] Modernize `composer.json` (`"php": "^8.3"`, zero runtime dependencies), `phpstan.neon` (level 8+), and `phpunit.xml.dist`
 - [ ] Publish `README.md` roadmap and open Track B milestones as GitHub Issues

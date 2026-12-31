@@ -17,7 +17,7 @@ Paired with the public `## Roadmap` section in `README.md`. Execute **one** item
 
 | Track | Phase | Focus | Status |
 | --- | --- | --- | --- |
-| Track A | Phase 0 | Repo Hygiene & v2 Baseline (`A0.1`–`A0.5`) | Not started |
+| Track A | Phase 0 | Repo Hygiene & v2 Baseline (`A0.1`–`A0.5`) | In progress (`A0.1` complete) |
 | Track A | Phase 1 | Layered Core, Capabilities & Width (`A1.1`–`A1.7`) | Not started |
 | Track A | Phase 2 | Line-Based `Ask` Prompt (`A2.1`–`A2.4`) | Not started |
 | Track A | Phase 3 | `CursorGuard`, `LiveLine`, `ProgressBar` & `Spinner` (`A3.1`–`A3.5`) | Not started |
@@ -34,7 +34,7 @@ Paired with the public `## Roadmap` section in `README.md`. Execute **one** item
 ## Track A — Core & Cross-Platform Baseline
 
 ### Phase 0 — Repo Hygiene & v2 Baseline
-- **A0.1** — Preserve v1 baseline at tag `v1.0.0` and develop v2 on branch `v2-prep`.
+- [x] **A0.1** — Preserve v1 baseline at tag `v1.0.0` and develop v2 on branch `v2-prep`. Completion notes (2026-12-31): tag `v1.0.0` points at `69b1c06` (same as `origin/master`); branch `v2-prep` tracks `origin/v2-prep`. The tag is local only until separately approved for push.
 - **A0.2** — Remove generated static phpDoc HTML/CSS assets (if present), confirm sole authorship, and verify MIT `LICENSE`.
 - **A0.3** — Modernize `composer.json` (`"php": "^8.3"`, zero runtime dependencies), `phpstan.neon` (level 8+, `phpVersion: 80300`), and `phpunit.xml.dist`.
 - **A0.4** — Establish public `README.md` overview, requirements, and two-track roadmap.

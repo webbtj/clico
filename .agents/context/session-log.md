@@ -4,6 +4,12 @@ Append concise dated handoff notes here at the end of every milestone (`what cha
 
 ---
 
+## 2026-12-31 — `A0.1` v1 Baseline Tag & `v2-prep` Branch Verified
+- **What changed:** Confirmed tag `v1.0.0` points at `69b1c06` (same commit as `origin/master`) and branch `v2-prep` tracks `origin/v2-prep`. Marked `A0.1` complete in `README.md` and `.agents/context/roadmap.md`, and set Track A status to in progress.
+- **Tests run:** Git state checks only (`git rev-parse v1.0.0`, `git branch -vv`, `git status -sb`). No code changed.
+- **Downstream updates:** None. Tag `v1.0.0` remains local only until separately approved for push.
+- **Next steps:** `A0.2` — remove generated phpDoc assets, confirm sole authorship, and verify MIT `LICENSE`.
+
 ## 2026-12-30 — Windows/ConPTY Verification Moved to GitHub Actions `windows-latest` CI
 - **What changed:** Dropped the local UTM Windows 11 VM lab setup. Windows/ConPTY verification now runs in GitHub Actions `windows-latest` CI, where `microsoft/tui-test` bundles ConPTY and uploads trace & SVG screenshot artifacts. Updated `Brewfile` (removed the UTM cask), `Makefile` (removed all Windows VM variables, targets, and help), `.gitignore`, `playground/README.md`, `README.md` Phase 4, `.agents/context/decisions.md`, `.agents/context/roadmap.md` (`A4.2`–`A4.4`, `B8.1`, `B8.3`, L4 shorthand, Status Summary), and `.agents/skills/implement-clico/SKILL.md`. Local macOS verification relies on `CLICO_FORCE_LEGACY_CONSOLE=1`, `CLICO_ASCII_ONLY=1`, `NO_COLOR=1`, `TERM=dumb`, `make term-terminal`, `make shell-pwsh`, and CRLF `BufferedInput` tests.
 - **Tests run:** `make -n help`, `make help` (tab check).
