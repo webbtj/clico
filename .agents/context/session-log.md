@@ -4,6 +4,12 @@ Append concise dated handoff notes here at the end of every milestone (`what cha
 
 ---
 
+## 2026-12-31 — `A0.2` Repo Hygiene, Authorship, and MIT License
+- **What changed:** Removed the generated phpDocumentor `docs/` tree (415 files), confirmed Git history shows one author (`TJ Webb` / `webbtj`), and replaced the GPL-3.0 `license` file with an MIT `LICENSE` matching `composer.json` and `README.md`. Marked `A0.2` complete in `README.md` and `.agents/context/roadmap.md`.
+- **Tests run:** Static checks only (`composer validate --strict`, file/tree checks, `git diff --check`). No code changed.
+- **Downstream updates:** None.
+- **Next steps:** `A0.3` — verify `composer.json`, `phpstan.neon`, and `phpunit.xml.dist` baseline configuration.
+
 ## 2026-12-31 — `A0.1` v1 Baseline Tag & `v2-prep` Branch Verified
 - **What changed:** Confirmed tag `v1.0.0` points at `69b1c06` (same commit as `origin/master`) and branch `v2-prep` tracks `origin/v2-prep`. Marked `A0.1` complete in `README.md` and `.agents/context/roadmap.md`, and set Track A status to in progress.
 - **Tests run:** Git state checks only (`git rev-parse v1.0.0`, `git branch -vv`, `git status -sb`). No code changed.

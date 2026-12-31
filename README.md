@@ -47,7 +47,7 @@ tui-test                            # Real-PTY E2E tests (Phase 4+)
 
 #### [ ] Phase 0 — Repo Hygiene & v2 Baseline
 - [x] Tag legacy v1 state as `v1.0.0` and branch `v2-prep`
-- [ ] Remove generated static phpDoc HTML/CSS assets (if present), confirm sole authorship, and verify MIT `LICENSE`
+- [x] Remove generated static phpDoc HTML/CSS assets (if present), confirm sole authorship, and verify MIT `LICENSE`
 - [ ] Modernize `composer.json` (`"php": "^8.3"`, zero runtime dependencies), `phpstan.neon` (level 8+), and `phpunit.xml.dist`
 - [ ] Publish `README.md` roadmap and open Track B milestones as GitHub Issues
 - [ ] **Exit gate:** `composer validate --strict`, PHPStan level 8+, and PHPUnit 12 pass on PHP 8.3
