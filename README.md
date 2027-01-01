@@ -53,7 +53,7 @@ tui-test                            # Real-PTY E2E tests (Phase 4+)
 - [x] **Exit gate:** `composer validate --strict`, PHPStan level 8+, and PHPUnit 12 pass on PHP 8.3
 
 #### [ ] Phase 1 — Layered Core, Capabilities & Width
-- [ ] Define `OutputInterface`, `InputInterface`, and `Renderable` contracts
+- [x] Define `OutputInterface`, `InputInterface`, and `Renderable` contracts
 - [ ] Implement `StreamOutput`, `StreamInput`, `BufferedOutput`, and `BufferedInput`
 - [x] Add `ColorDepth`, `OutputTarget`, and `Verbosity` enums
 - [x] Implement `Capabilities` with precedence rules and deterministic test env overrides

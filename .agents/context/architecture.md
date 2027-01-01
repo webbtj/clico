@@ -8,7 +8,7 @@ src/
 ├── Clico.php                        # Thin typed facade + component shortcuts (no magic __call)
 ├── Contracts/
 │   ├── OutputInterface.php          # write(), writeln(), isInteractive(), width(), stream(), verbosity()
-│   ├── InputInterface.php           # Line-based input via fgets()
+│   ├── InputInterface.php           # readLine() via fgets(), isInteractive()
 │   ├── Renderable.php               # render(Capabilities $caps): string
 │   ├── RawTerminalDriverInterface.php  # [Phase 8] Dimensions, RAII raw mode, timed key reads
 │   └── HighlighterInterface.php     # [Phase 10] Pluggable token-level syntax highlighters

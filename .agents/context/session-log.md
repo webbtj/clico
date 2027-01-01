@@ -4,6 +4,12 @@ Append concise dated handoff notes here at the end of every milestone (`what cha
 
 ---
 
+## 2026-12-31 — `A1.1` Core Contracts
+- **What changed:** Added `src/Contracts/OutputInterface.php` (`write()`, `writeln()`, `isInteractive()`, `width()`, `stream()`, `verbosity()`), `src/Contracts/InputInterface.php` (`readLine()`, `isInteractive()`), and `src/Contracts/Renderable.php` (`render(Capabilities $caps): string`). Added signature tests under `tests/Contracts/` and updated `README.md`, `.agents/context/roadmap.md`, `.agents/context/architecture.md`, and `.agents/context/session-log.md`.
+- **Tests run:** `composer validate --strict`; PHPStan level 8+; PHPUnit 12 on PHP 8.3, 8.4, and 8.5; static `strict_types`, I/O, and `mb_*` scans; Alpine `php:8.3-cli-alpine` PHPUnit run.
+- **Downstream updates:** `A1.2`, `A1.7`, `A2.1`–`A2.4`, `A3.1`–`A3.4`, and Track B components can implement or consume the contracts; `A1.2` is now unblocked.
+- **Next steps:** `A1.2` stream and buffered implementations.
+
 ## 2026-12-31 — `A1.4` Capabilities
 - **What changed:** Added `src/Support/Capabilities.php` with `detect()` and typed getters for interactive TTY, `ColorDepth`, VT100, Unicode, width, and legacy-console state. It implements `NO_COLOR` → `FORCE_COLOR` (`0`–`3`) → TTY → `COLORTERM`/`TERM` → host VT100 precedence, supports `CLICO_FORCE_LEGACY_CONSOLE` and `CLICO_ASCII_ONLY`, and accepts injected env, TTY, width, and VT100 values for deterministic tests. Added `tests/Support/CapabilitiesTest.php` and updated `README.md`, `.agents/context/roadmap.md`, and `.agents/context/session-log.md`.
 - **Tests run:** `composer validate --strict`; PHPStan level 8+; PHPUnit 12 on PHP 8.3, 8.4, and 8.5; static `strict_types`, I/O, and `mb_*` scans; Alpine `php:8.3-cli-alpine` PHPUnit run.

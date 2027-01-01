@@ -18,7 +18,7 @@ Paired with the public `## Roadmap` section in `README.md`. Execute **one** item
 | Track | Phase | Focus | Status |
 | --- | --- | --- | --- |
 | Track A | Phase 0 | Repo Hygiene & v2 Baseline (`A0.1`–`A0.5`) | Complete (`A0.1`–`A0.5`) |
-| Track A | Phase 1 | Layered Core, Capabilities & Width (`A1.1`–`A1.7`) | In progress (`A1.3`, `A1.4` complete) |
+| Track A | Phase 1 | Layered Core, Capabilities & Width (`A1.1`–`A1.7`) | In progress (`A1.1`, `A1.3`, `A1.4` complete) |
 | Track A | Phase 2 | Line-Based `Ask` Prompt (`A2.1`–`A2.4`) | Not started |
 | Track A | Phase 3 | `CursorGuard`, `LiveLine`, `ProgressBar` & `Spinner` (`A3.1`–`A3.5`) | Not started |
 | Track A | Phase 4 | `tui-test` E2E & Cross-Platform CI (`A4.1`–`A4.4`; Windows/ConPTY on `windows-latest` CI) | Not started |
@@ -41,7 +41,7 @@ Paired with the public `## Roadmap` section in `README.md`. Execute **one** item
 - [x] **A0.5** — **Exit gate:** `composer validate --strict`, PHPStan level 8+, and PHPUnit 12 pass on PHP 8.3. Completion notes (2026-12-31): removed legacy v1 `src/` classes (preserved at tag `v1.0.0`), kept `src/` ready for Phase 1, and added `tests/BaselineTest.php`; `composer validate --strict`, PHPStan level 8+, and PHPUnit 12 pass on PHP 8.3 (plus PHP 8.4/8.5 spot checks).
 
 ### Phase 1 — Layered Core, Capabilities & Width
-- **A1.1** — `OutputInterface`, `InputInterface`, and `Renderable` contracts (`Depends on: A0.5, A1.3, A1.4`).
+- [x] **A1.1** — `OutputInterface`, `InputInterface`, and `Renderable` contracts (`Depends on: A0.5, A1.3, A1.4`). Completion notes (2026-12-31): added contracts under `src/Contracts/`. `OutputInterface` exposes `write()`, `writeln()`, `isInteractive()`, `width()`, `stream()`, and `verbosity()`; `InputInterface` exposes `readLine()` and `isInteractive()`; `Renderable` exposes `render(Capabilities $caps): string`. Contract tests verify method names, parameter types/defaults, and return types.
 - **A1.2** — `StreamOutput`, `StreamInput`, `BufferedOutput`, and `BufferedInput`.
 - [x] **A1.3** — `ColorDepth`, `OutputTarget`, and `Verbosity` enums. Completion notes (2026-12-31): added the enums under `src/Support/`; `ColorDepth` is an int-backed ordered tier (`None=0`, `Ansi16=1`, `Ansi256=2`, `TrueColor=3`), `OutputTarget` is a pure enum (`Auto`, `Stdout`, `Stderr`), and `Verbosity` uses the locked int tiers (`Silent=-2` to `Debug=3`). Unit tests cover case order, backing values, and lookup.
 - [x] **A1.4** — `Capabilities` with precedence rules and deterministic test env overrides. Completion notes (2026-12-31): added `src/Support/Capabilities.php` with `detect()` and typed getters. Precedence is non-empty `NO_COLOR` → valid `FORCE_COLOR` (`0`–`3`) → TTY detection → `COLORTERM`/`TERM` (`dumb`, `256color`, `truecolor`/`24bit`) → host VT100 support; `CLICO_FORCE_LEGACY_CONSOLE=1` forces legacy console and `CLICO_ASCII_ONLY=1` disables Unicode. Width uses an explicit override, `COLUMNS`, then 80. Detection accepts injected env, TTY, width, and VT100 values for deterministic tests. Unit tests cover precedence, fallback modes, width, stream detection, and validation.
@@ -120,3 +120,4 @@ Paired with the public `## Roadmap` section in `README.md`. Execute **one** item
 | 2026-12-31 | A0.5 | `A1.1`–`A1.7` | Removed legacy v1 `src/` (preserved at tag `v1.0.0`) and added a baseline test; Phase 0 exit gate passes, unblocking Phase 1. |
 | 2026-12-31 | A1.3 | `A1.1`, `A1.2`, `A1.4`, `A1.6`, `B5.3` | Added `ColorDepth` (int tiers 0–3), `OutputTarget` (pure enum), and `Verbosity` (locked int tiers -2–3) under `src/Support/`; `A1.3` is complete, unblocking `A1.4` and clearing the enum dependency for `A1.1`. |
 | 2026-12-31 | A1.4 | `A1.1`, `A1.2`, `A1.6`, `A1.7`, `A3.2`–`A3.4` | Added `Capabilities::detect()` with env/stream/TTY/width/VT100 overrides and precedence; `A1.4` is complete, unblocking `A1.1`. |
+| 2026-12-31 | A1.1 | `A1.2`, `A1.7`, `A2.1`–`A2.4`, `A3.1`–`A3.4`, `B5.1`–`B10.4` | Defined `OutputInterface`, `InputInterface`, and `Renderable` under `src/Contracts/`; `A1.1` is complete, unblocking `A1.2`. |
