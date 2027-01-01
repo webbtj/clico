@@ -18,8 +18,8 @@ src/
 │   ├── BufferedOutput.php           # In-memory OutputInterface double for PHPUnit
 │   ├── BufferedInput.php            # Scripted InputInterface double for PHPUnit
 │   ├── Capabilities.php             # TTY, NO_COLOR, FORCE_COLOR, COLORTERM, TERM, VT100, Unicode, width
-│   ├── ColorDepth.php               # Backed enum: None, Ansi16, Ansi256, TrueColor
-│   ├── OutputTarget.php             # Enum: Auto, Stdout, Stderr
+│   ├── ColorDepth.php               # Int-backed ordered tier: None=0, Ansi16=1, Ansi256=2, TrueColor=3
+│   ├── OutputTarget.php             # Pure enum: Auto, Stdout, Stderr
 │   ├── Verbosity.php                # Backed int enum: Silent(-2)..Debug(3)
 │   ├── UnicodeWidth.php             # Pure-PHP range table (East Asian Width + zero-width/ZWJ) + ASCII fast path
 │   ├── AnsiString.php               # strip(), width(), wrap(), pad(), truncate()

@@ -4,6 +4,12 @@ Append concise dated handoff notes here at the end of every milestone (`what cha
 
 ---
 
+## 2026-12-31 — `A1.3` Support Enums
+- **What changed:** Added `src/Support/ColorDepth.php` (int-backed ordered tiers `None=0`, `Ansi16=1`, `Ansi256=2`, `TrueColor=3`), `src/Support/OutputTarget.php` (pure enum `Auto`, `Stdout`, `Stderr`), and `src/Support/Verbosity.php` (int-backed `Silent=-2`..`Debug=3`). Added unit tests under `tests/Support/` and removed the `src/.gitkeep` placeholder. Updated `README.md`, `.agents/context/roadmap.md`, and `.agents/context/architecture.md`.
+- **Tests run:** `composer validate --strict`; PHPStan level 8+; PHPUnit 12 on PHP 8.3, 8.4, and 8.5; static `strict_types` and I/O scans; Alpine `php:8.3-cli-alpine` PHPUnit run.
+- **Downstream updates:** `A1.1`, `A1.2`, `A1.4`, `A1.6`, and `B5.3` can import real enum types; `A1.3` is complete.
+- **Next steps:** `A1.4` `Capabilities`, then `A1.1` contracts.
+
 ## 2026-12-31 — `A0.5` Phase 0 Exit Gate
 - **What changed:** Removed legacy v1 `src/` classes (`Text`, `Table`, `Row`, `Column`; preserved at tag `v1.0.0`) and added `src/.gitkeep` plus `tests/BaselineTest.php`. Recorded the decision in `.agents/context/decisions.md`, marked `A0.5` and Phase 0 complete in `README.md` / `.agents/context/roadmap.md`, and logged the downstream effect.
 - **Tests run:** `composer validate --strict`; PHPStan level 8+; PHPUnit 12 on PHP 8.3, 8.4, and 8.5.
