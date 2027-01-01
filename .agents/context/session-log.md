@@ -4,6 +4,12 @@ Append concise dated handoff notes here at the end of every milestone (`what cha
 
 ---
 
+## 2026-12-31 — `A1.4` Capabilities
+- **What changed:** Added `src/Support/Capabilities.php` with `detect()` and typed getters for interactive TTY, `ColorDepth`, VT100, Unicode, width, and legacy-console state. It implements `NO_COLOR` → `FORCE_COLOR` (`0`–`3`) → TTY → `COLORTERM`/`TERM` → host VT100 precedence, supports `CLICO_FORCE_LEGACY_CONSOLE` and `CLICO_ASCII_ONLY`, and accepts injected env, TTY, width, and VT100 values for deterministic tests. Added `tests/Support/CapabilitiesTest.php` and updated `README.md`, `.agents/context/roadmap.md`, and `.agents/context/session-log.md`.
+- **Tests run:** `composer validate --strict`; PHPStan level 8+; PHPUnit 12 on PHP 8.3, 8.4, and 8.5; static `strict_types`, I/O, and `mb_*` scans; Alpine `php:8.3-cli-alpine` PHPUnit run.
+- **Downstream updates:** `A1.1`, `A1.2`, `A1.6`, `A1.7`, and `A3.2`–`A3.4` can consume `Capabilities`; `A1.1` is now unblocked.
+- **Next steps:** `A1.1` contracts.
+
 ## 2026-12-31 — `A1.3` Support Enums
 - **What changed:** Added `src/Support/ColorDepth.php` (int-backed ordered tiers `None=0`, `Ansi16=1`, `Ansi256=2`, `TrueColor=3`), `src/Support/OutputTarget.php` (pure enum `Auto`, `Stdout`, `Stderr`), and `src/Support/Verbosity.php` (int-backed `Silent=-2`..`Debug=3`). Added unit tests under `tests/Support/` and removed the `src/.gitkeep` placeholder. Updated `README.md`, `.agents/context/roadmap.md`, and `.agents/context/architecture.md`.
 - **Tests run:** `composer validate --strict`; PHPStan level 8+; PHPUnit 12 on PHP 8.3, 8.4, and 8.5; static `strict_types` and I/O scans; Alpine `php:8.3-cli-alpine` PHPUnit run.

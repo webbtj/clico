@@ -56,7 +56,7 @@ tui-test                            # Real-PTY E2E tests (Phase 4+)
 - [ ] Define `OutputInterface`, `InputInterface`, and `Renderable` contracts
 - [ ] Implement `StreamOutput`, `StreamInput`, `BufferedOutput`, and `BufferedInput`
 - [x] Add `ColorDepth`, `OutputTarget`, and `Verbosity` enums
-- [ ] Implement `Capabilities` with precedence rules and deterministic test env overrides
+- [x] Implement `Capabilities` with precedence rules and deterministic test env overrides
 - [ ] Implement pure-PHP `UnicodeWidth` (no `ext-mbstring`) and `AnsiString` (`strip`, `width`, `wrap`, `pad`, `truncate`)
 - [ ] Implement immutable `Color`, `Style`, and `AnsiRenderer` with `ColorDepth` downgrades
 - [ ] Wire thin typed `Clico` facade (no magic `__call`) and pass Phase 1 unit + Alpine checks
