@@ -70,7 +70,7 @@ tui-test                            # Real-PTY E2E tests (Phase 4+)
 #### [ ] Phase 3 — CursorGuard, LiveLine, ProgressBar & Spinner
 - [x] `CursorGuard`: `\033[?25l` / `\033[?25h` cleanup in `finally`, shutdown handler, `SIGINT` / Windows ctrl handler, double-restore guard
 - [x] `LiveLine`: VT100 `\r\033[2K`, legacy `\r` right-padded spaces, non-TTY fallback, `hrtime(true)` throttling, `width() - 1` truncation
-- [ ] `ProgressBar`: `advance()`, `setCurrent()`, `finish()`, Unicode/ASCII bars, non-TTY milestone lines
+- [x] `ProgressBar`: `advance()`, `setCurrent()`, `finish()`, Unicode/ASCII bars, non-TTY milestone lines
 - [ ] `Spinner`: Braille + ASCII defaults, custom frames/speeds, validation, 20 ms clamp, `tick()`, optional `pcntl_fork()` `spin()`
 - [ ] **Exit gate:** Unit tests cover fallback modes, narrow truncation, validation errors, speed clamping, and cursor restoration
 

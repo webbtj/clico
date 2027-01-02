@@ -4,6 +4,12 @@ Append concise dated handoff notes here at the end of every milestone (`what cha
 
 ---
 
+## 2027-01-01 — `A3.3` ProgressBar
+- **What changed:** Added `src/Components/ProgressBar.php` with `advance()`, `setCurrent()`, and `finish()` on top of `LiveLine`. It renders optional labels, Unicode or ASCII bars, percentages, counts, non-TTY milestone lines, and final lines, with validation and idempotent finish. Added `tests/Components/ProgressBarTest.php`, and updated `README.md`, `.agents/context/roadmap.md`, and `.agents/context/session-log.md`.
+- **Tests run:** `composer validate --strict`; PHPStan level 8+; PHPUnit 12 on PHP 8.3, 8.4, and 8.5; static `strict_types`, I/O, and `mb_*` scans; Alpine `php:8.3-cli-alpine` PHPUnit run; `git diff --check`.
+- **Downstream updates:** `B6.5` can add `iterate()`, `$resumeAt`, and `ProgressSnapshot` formatters; `A3.4` `Spinner` is the next ready item and can follow the same `LiveLine` pattern.
+- **Next steps:** `A3.4` `Spinner`.
+
 ## 2027-01-01 — `A3.2` LiveLine
 - **What changed:** Added `src/Components/LiveLine.php` with `start()`, `update()`, and `finish()`. It supports VT100 `\r\033[2K`, legacy `\r` padding to the previous visible width, non-TTY/dumb start-and-final lines, `hrtime(true)` throttling with `minIntervalMs` and an injectable clock, ANSI-aware `width() - 1` truncation, and validation errors. Added `tests/Components/LiveLineTest.php`, and updated `README.md`, `.agents/context/roadmap.md`, and `.agents/context/session-log.md`.
 - **Tests run:** `composer validate --strict`; PHPStan level 8+; PHPUnit 12 on PHP 8.3, 8.4, and 8.5; static `strict_types`, I/O, and `mb_*` scans; Alpine `php:8.3-cli-alpine` PHPUnit run; `git diff --check`.
