@@ -4,6 +4,12 @@ Append concise dated handoff notes here at the end of every milestone (`what cha
 
 ---
 
+## 2027-01-01 — `A4.1` PTY Fixtures
+- **What changed:** Added runnable fixtures under `tests/fixtures/`: `style.php`, `capabilities.php`, `ask.php`, `live-line.php`, `progress.php`, `spinner.php`, and `cursor-interrupt.php`, plus `tests/fixtures/README.md`. Fixtures use `Clico` with `OutputTarget::Stdout` for PTY and piped capture. Updated `README.md`, `.agents/context/roadmap.md`, and `.agents/context/session-log.md`.
+- **Tests run:** `composer validate --strict`; PHPStan level 8+; PHPUnit 12 on PHP 8.3, 8.4, and 8.5; static `strict_types`, I/O, and `mb_*` scans; fixture smoke runs in PTY and piped/fallback modes; Alpine `php:8.3-cli-alpine` PHPUnit run; `git diff --check`.
+- **Downstream updates:** `A4.2` can drive these fixtures with `tui-test` for real-PTY output, fallback, narrow-redraw, and cursor-restoration assertions; `A4.1` is complete.
+- **Next steps:** `A4.2` `tui-test` suite.
+
 ## 2027-01-01 — `A3.5` Phase 3 Exit Gate
 - **What changed:** Added narrow-terminal truncation tests for `ProgressBar` and `Spinner`, plus Spinner speed clamp boundary coverage in `tests/Components/SpinnerTest.php`. Existing coverage already covers fallback modes, validation errors, and cursor restoration. Updated `README.md` (Phase 3 heading and exit gate checked), `.agents/context/roadmap.md`, and `.agents/context/session-log.md`.
 - **Tests run:** `composer validate --strict`; PHPStan level 8+; PHPUnit 12 on PHP 8.3, 8.4, and 8.5; static `strict_types`, I/O, and `mb_*` scans; Alpine `php:8.3-cli-alpine` PHPUnit run; `tui-test` availability check; `git diff --check`.

@@ -75,7 +75,7 @@ tui-test                            # Real-PTY E2E tests (Phase 4+)
 - [x] **Exit gate:** Unit tests cover fallback modes, narrow truncation, validation errors, speed clamping, and cursor restoration
 
 #### [ ] Phase 4 — Real-PTY E2E (`tui-test`) & Cross-Platform CI
-- [ ] Add runnable PTY fixtures in `tests/fixtures/`
+- [x] Add runnable PTY fixtures in `tests/fixtures/`
 - [ ] Add `tui-test` suite verifying real-PTY output and cursor restoration
 - [ ] Add GitHub Actions workflow (`ubuntu-latest`, `macos-latest`, `windows-latest` × PHP `8.3`–`8.5`, optional `8.6`) with trace & SVG screenshot artifact uploads
 - [ ] **Exit gate:** Cross-platform CI green and Track A release baseline verified

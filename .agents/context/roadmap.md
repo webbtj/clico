@@ -21,7 +21,7 @@ Paired with the public `## Roadmap` section in `README.md`. Execute **one** item
 | Track A | Phase 1 | Layered Core, Capabilities & Width (`A1.1`–`A1.7`) | Complete (`A1.1`–`A1.7`) |
 | Track A | Phase 2 | Line-Based `Ask` Prompt (`A2.1`–`A2.4`) | Complete (`A2.1`–`A2.4`) |
 | Track A | Phase 3 | `CursorGuard`, `LiveLine`, `ProgressBar` & `Spinner` (`A3.1`–`A3.5`) | Complete (`A3.1`–`A3.5`) |
-| Track A | Phase 4 | `tui-test` E2E & Cross-Platform CI (`A4.1`–`A4.4`; Windows/ConPTY on `windows-latest` CI) | Not started |
+| Track A | Phase 4 | `tui-test` E2E & Cross-Platform CI (`A4.1`–`A4.4`; Windows/ConPTY on `windows-latest` CI) | In progress (`A4.1` complete) |
 | Track B | Phase 5 | Themes, `Span`/`TagParser`, Callouts & Verbosity (`B5.1`–`B5.4`) | Planned |
 | Track B | Phase 6 | Flow Layout, `Box`, `Table`, Widgets & `ProgressBar` Ergonomics (`B6.1`–`B6.5`) | Planned |
 | Track B | Phase 7 | Inline Multi-Line `Region` (`B7.1`–`B7.2`) | Planned |
@@ -63,7 +63,7 @@ Paired with the public `## Roadmap` section in `README.md`. Execute **one** item
 - [x] **A3.5** — **Exit gate:** Unit tests cover fallback modes, narrow truncation, validation errors, speed clamping, and cursor restoration. Completion notes (2027-01-01): added ProgressBar and Spinner narrow-terminal truncation tests plus Spinner clamp boundary coverage (20 ms stays 20 ms, 21 ms stays 21 ms). Existing tests cover VT100, legacy, dumb/non-TTY fallbacks, validation errors across LiveLine/ProgressBar/Spinner, speed clamping, and cursor restoration through CursorGuard and Spinner. Full static, PHPUnit 12, and Alpine checks pass; Phase 3 is complete.
 
 ### Phase 4 — Real-PTY E2E (`tui-test`) & Cross-Platform CI
-- **A4.1** — Runnable PTY fixtures in `tests/fixtures/`.
+- [x] **A4.1** — Runnable PTY fixtures in `tests/fixtures/`. Completion notes (2027-01-01): added `style.php`, `capabilities.php`, `ask.php`, `live-line.php`, `progress.php`, `spinner.php`, and `cursor-interrupt.php`, plus `tests/fixtures/README.md`. Fixtures use `Clico` with `OutputTarget::Stdout` so PTY and piped runs capture output consistently. They cover style/color output, capability fallbacks (`NO_COLOR`, legacy, ASCII, piped), interactive prompts, narrow redraws, progress/spinner completion, and Ctrl+C cursor restoration.
 - **A4.2** — `tui-test` suite verifying real-PTY output and cursor restoration, including `windows-latest` CI with `tui-test` trace & SVG screenshot artifacts.
 - **A4.3** — GitHub Actions workflow (`ubuntu-latest`, `macos-latest`, `windows-latest` × PHP `8.3`–`8.5`, optional `8.6`) with trace & SVG screenshot artifact uploads.
 - **A4.4** — **Exit gate:** Cross-platform CI green (including `windows-latest` ConPTY with trace & SVG screenshot artifacts) and Track A release baseline verified.
@@ -134,3 +134,4 @@ Paired with the public `## Roadmap` section in `README.md`. Execute **one** item
 | 2027-01-01 | A3.3 | `A3.4`–`A3.5`, `B6.5` | Added `ProgressBar` under `src/Components/` on top of `LiveLine` with Unicode/ASCII bars, non-TTY milestone lines, validation, and finish handling; `A3.3` is complete, and `B6.5` can add `iterate()`, resume, and snapshot formatters. |
 | 2027-01-01 | A3.4 | `A3.5`, `B7.1`–`B7.2` | Added `Spinner` under `src/Components/` with Braille/ASCII defaults, custom frames/speeds, 20 ms clamp, `LiveLine` redraws, `CursorGuard` cleanup, `tick()`, and fork-based `spin()`; `A3.4` is complete, leaving only the Phase 3 exit-gate test sweep in `A3.5`. |
 | 2027-01-01 | A3.5 | `A4.1`–`A4.4`, `B6.5`, `B7.1`–`B7.2` | Added narrow-terminal truncation tests for `ProgressBar` and `Spinner` and clamp boundary coverage; Phase 3 is complete, and `A4.1` PTY fixtures are now the next Track A item. |
+| 2027-01-01 | A4.1 | `A4.2`–`A4.4` | Added runnable PTY fixtures under `tests/fixtures/` for style, capabilities, prompts, redraws, progress, spinner, and Ctrl+C cursor cleanup; `A4.1` is complete, unblocking the `tui-test` suite in `A4.2`. |
