@@ -31,7 +31,7 @@ composer require webbtj/clico
 composer validate --strict
 vendor/bin/phpstan analyse          # Level 8+
 vendor/bin/phpunit                  # Unit tests
-tui-test                            # Real-PTY E2E tests (Phase 4+)
+php tests/e2e/run.php               # Real-PTY E2E tests (requires tui-test)
 ```
 
 ## Roadmap
@@ -76,7 +76,7 @@ tui-test                            # Real-PTY E2E tests (Phase 4+)
 
 #### [ ] Phase 4 — Real-PTY E2E (`tui-test`) & Cross-Platform CI
 - [x] Add runnable PTY fixtures in `tests/fixtures/`
-- [ ] Add `tui-test` suite verifying real-PTY output and cursor restoration
+- [x] Add `tui-test` suite verifying real-PTY output and cursor restoration
 - [ ] Add GitHub Actions workflow (`ubuntu-latest`, `macos-latest`, `windows-latest` × PHP `8.3`–`8.5`, optional `8.6`) with trace & SVG screenshot artifact uploads
 - [ ] **Exit gate:** Cross-platform CI green and Track A release baseline verified
 

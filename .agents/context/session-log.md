@@ -4,6 +4,12 @@ Append concise dated handoff notes here at the end of every milestone (`what cha
 
 ---
 
+## 2027-01-01 — `A4.2` `tui-test` Suite
+- **What changed:** Added `tests/e2e/run.php` and `tests/e2e/README.md`. The suite runs the fixtures through `tui-test` at 40x12 with `COLUMNS=40`, verifies PTY capabilities, styled color cells, `NO_COLOR` precedence, legacy/ASCII fallback, `Ask` input, narrow redraws, progress/spinner output, piped non-TTY fallback, and `Ctrl+C` cursor hide/restore. Each scenario writes a trace and SVG screenshot under `traces/<scenario>/`. Updated `README.md`, `tests/fixtures/README.md`, `.agents/context/roadmap.md`, and `.agents/context/session-log.md`.
+- **Tests run:** `composer validate --strict`; PHPStan level 8+; PHPUnit 12 on PHP 8.3, 8.4, and 8.5; `php tests/e2e/run.php` real-PTY suite; piped fixture checks; Alpine `php:8.3-cli-alpine` PHPUnit run; static `strict_types`, I/O, and `mb_*` scans; `git diff --check`.
+- **Downstream updates:** `A4.3` can wire the suite and `traces/` artifact uploads into the GitHub Actions matrix; `A4.2` is complete.
+- **Next steps:** `A4.3` GitHub Actions workflow.
+
 ## 2027-01-01 — `A4.1` PTY Fixtures
 - **What changed:** Added runnable fixtures under `tests/fixtures/`: `style.php`, `capabilities.php`, `ask.php`, `live-line.php`, `progress.php`, `spinner.php`, and `cursor-interrupt.php`, plus `tests/fixtures/README.md`. Fixtures use `Clico` with `OutputTarget::Stdout` for PTY and piped capture. Updated `README.md`, `.agents/context/roadmap.md`, and `.agents/context/session-log.md`.
 - **Tests run:** `composer validate --strict`; PHPStan level 8+; PHPUnit 12 on PHP 8.3, 8.4, and 8.5; static `strict_types`, I/O, and `mb_*` scans; fixture smoke runs in PTY and piped/fallback modes; Alpine `php:8.3-cli-alpine` PHPUnit run; `git diff --check`.

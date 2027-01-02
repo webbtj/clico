@@ -25,6 +25,14 @@ COLUMNS=40 php tests/fixtures/live-line.php | cat
 `COLUMNS` overrides the detected width used by `Capabilities`.
 The default fallback width is 80 columns.
 
+Run the automated `tui-test` suite:
+
+```bash
+php tests/e2e/run.php
+```
+
+See `tests/e2e/README.md` for scenarios, environment options, and trace/SVG artifacts.
+
 Manual `Ctrl+C` check for cursor restoration:
 
 ```bash
