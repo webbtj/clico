@@ -4,6 +4,12 @@ Append concise dated handoff notes here at the end of every milestone (`what cha
 
 ---
 
+## 2027-01-01 — `A3.4` Spinner
+- **What changed:** Added `src/Components/Spinner.php` with Braille/ASCII defaults, custom frames and speed, validation, a 20 ms clamp, `tick()`, idempotent `finish()`, cursor hiding/restoration through `CursorGuard`, and fork-based `spin(callable $work, ?string $finalMessage = null)` with synchronous fallback. Added `tests/Components/SpinnerTest.php`, and updated `README.md`, `.agents/context/roadmap.md`, and `.agents/context/session-log.md`.
+- **Tests run:** `composer validate --strict`; PHPStan level 8+; PHPUnit 12 on PHP 8.3, 8.4, and 8.5; static `strict_types`, I/O, and `mb_*` scans; Alpine `php:8.3-cli-alpine` PHPUnit run; `git diff --check`.
+- **Downstream updates:** `A3.5` can run the Phase 3 exit-gate test sweep; `B7.1`–`B7.2` can reuse the spinner lifecycle and cursor-cleanup pattern.
+- **Next steps:** `A3.5` Phase 3 exit-gate tests.
+
 ## 2027-01-01 — `A3.3` ProgressBar
 - **What changed:** Added `src/Components/ProgressBar.php` with `advance()`, `setCurrent()`, and `finish()` on top of `LiveLine`. It renders optional labels, Unicode or ASCII bars, percentages, counts, non-TTY milestone lines, and final lines, with validation and idempotent finish. Added `tests/Components/ProgressBarTest.php`, and updated `README.md`, `.agents/context/roadmap.md`, and `.agents/context/session-log.md`.
 - **Tests run:** `composer validate --strict`; PHPStan level 8+; PHPUnit 12 on PHP 8.3, 8.4, and 8.5; static `strict_types`, I/O, and `mb_*` scans; Alpine `php:8.3-cli-alpine` PHPUnit run; `git diff --check`.
