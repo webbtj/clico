@@ -4,6 +4,12 @@ Append concise dated handoff notes here at the end of every milestone (`what cha
 
 ---
 
+## 2027-01-01 — `A1.7` Thin Typed `Clico` Facade
+- **What changed:** Added `src/Clico.php` with typed constructor injection (`OutputInterface`, `InputInterface`, `Capabilities`, `Verbosity`, `OutputTarget`), default `StreamOutput`/`StreamInput` wiring, capability derivation from the output stream, accessors, and fluent `write()`, `writeln()`, and `render(Renderable)` shortcuts. Added `tests/ClicoTest.php`, and updated `README.md`, `.agents/context/roadmap.md`, and `.agents/context/session-log.md`.
+- **Tests run:** `composer validate --strict`; PHPStan level 8+; PHPUnit 12 on PHP 8.3, 8.4, and 8.5; static `strict_types`, I/O, and `mb_*` scans; Alpine `php:8.3-cli-alpine` PHPUnit run.
+- **Downstream updates:** Phase 1 is complete; `A2.1`–`A2.4`, `A3.1`–`A3.5`, and `B5.3` can build on the typed facade, with `A2.1` adding the `ask()` shortcut.
+- **Next steps:** `A2.1` `Components/Ask.php` and `$clico->ask(...)` facade shortcut.
+
 ## 2027-01-01 — `A1.6` Color, Style, and AnsiRenderer
 - **What changed:** Added `src/Style/Color.php` (named ANSI-16 factories, 256-palette index, RGB/hex, and palette RGB resolution), `src/Style/Style.php` (immutable foreground, background, and eight SGR modifiers), and `src/Style/AnsiRenderer.php` (SGR start/reset/render and `ColorDepth` downgrades). Added `tests/Style/ColorTest.php`, `tests/Style/StyleTest.php`, and `tests/Style/AnsiRendererTest.php`, and updated `README.md`, `.agents/context/roadmap.md`, and `.agents/context/session-log.md`.
 - **Tests run:** `composer validate --strict`; PHPStan level 8+; PHPUnit 12 on PHP 8.3, 8.4, and 8.5; static `strict_types`, I/O, and `mb_*` scans; Alpine `php:8.3-cli-alpine` PHPUnit run.

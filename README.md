@@ -52,14 +52,14 @@ tui-test                            # Real-PTY E2E tests (Phase 4+)
 - [x] Publish `README.md` roadmap and open Track B milestones as GitHub Issues
 - [x] **Exit gate:** `composer validate --strict`, PHPStan level 8+, and PHPUnit 12 pass on PHP 8.3
 
-#### [ ] Phase 1 — Layered Core, Capabilities & Width
+#### [x] Phase 1 — Layered Core, Capabilities & Width
 - [x] Define `OutputInterface`, `InputInterface`, and `Renderable` contracts
 - [x] Implement `StreamOutput`, `StreamInput`, `BufferedOutput`, and `BufferedInput`
 - [x] Add `ColorDepth`, `OutputTarget`, and `Verbosity` enums
 - [x] Implement `Capabilities` with precedence rules and deterministic test env overrides
 - [x] Implement pure-PHP `UnicodeWidth` (no `ext-mbstring`) and `AnsiString` (`strip`, `width`, `wrap`, `pad`, `truncate`)
 - [x] Implement immutable `Color`, `Style`, and `AnsiRenderer` with `ColorDepth` downgrades
-- [ ] Wire thin typed `Clico` facade (no magic `__call`) and pass Phase 1 unit + Alpine checks
+- [x] Wire thin typed `Clico` facade (no magic `__call`) and pass Phase 1 unit + Alpine checks
 
 #### [ ] Phase 2 — Line-Based Ask Prompt
 - [ ] `Components/Ask.php` and `$clico->ask(...)` facade shortcut using `fgets()` behind `InputInterface`
