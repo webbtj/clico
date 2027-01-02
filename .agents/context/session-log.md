@@ -4,6 +4,12 @@ Append concise dated handoff notes here at the end of every milestone (`what cha
 
 ---
 
+## 2027-01-01 — `A2.4` Phase 2 Exit Gate
+- **What changed:** Added exit-gate tests in `tests/Components/AskTest.php` for multiple interactive retries and non-TTY text input with CRLF; existing tests cover text, choices, numeric precedence, retries, CRLF, defaults, and EOF/non-TTY through `BufferedInput`. Updated `README.md`, `.agents/context/roadmap.md`, and `.agents/context/session-log.md`.
+- **Tests run:** `composer validate --strict`; PHPStan level 8+; PHPUnit 12 on PHP 8.3, 8.4, and 8.5; static `strict_types`, I/O, and `mb_*` scans; Alpine `php:8.3-cli-alpine` PHPUnit run; `git diff --check`.
+- **Downstream updates:** Phase 2 is complete; Phase 3 (`A3.1`–`A3.5`) is the next Track A phase, and `B8.4` can reuse the prompt/timeout contract.
+- **Next steps:** `A3.1` `CursorGuard`.
+
 ## 2027-01-01 — `A2.3` Ask Retries, Defaults, Non-TTY Behavior, and Timeout Hook
 - **What changed:** Extended `Ask::ask()` and `Clico::ask()` with `$default` and `$timeoutSeconds`, CR/LF normalization, an interactive validation retry loop, non-TTY invalid-choice failure, and EOF/timeout default fallback. Added `StreamInput::readLine(?float $timeoutSeconds = null)` using `stream_select()`. Added tests in `tests/Components/AskTest.php`, `tests/ClicoTest.php`, and `tests/Support/StreamInputTest.php`, and updated `README.md`, `.agents/context/roadmap.md`, and `.agents/context/session-log.md`.
 - **Tests run:** `composer validate --strict`; PHPStan level 8+; PHPUnit 12 on PHP 8.3, 8.4, and 8.5; static `strict_types`, I/O, and `mb_*` scans; Alpine `php:8.3-cli-alpine` PHPUnit run; `git diff --check`.

@@ -61,11 +61,11 @@ tui-test                            # Real-PTY E2E tests (Phase 4+)
 - [x] Implement immutable `Color`, `Style`, and `AnsiRenderer` with `ColorDepth` downgrades
 - [x] Wire thin typed `Clico` facade (no magic `__call`) and pass Phase 1 unit + Alpine checks
 
-#### [ ] Phase 2 — Line-Based Ask Prompt
+#### [x] Phase 2 — Line-Based Ask Prompt
 - [x] `Components/Ask.php` and `$clico->ask(...)` facade shortcut using `fgets()` behind `InputInterface`
 - [x] Numbered choices returning 0-based `int` index and `allowCustom` free text returning `string`
 - [x] CRLF normalization, validation retry loop, defaults, EOF/non-TTY behavior, and `$timeoutSeconds` hook
-- [ ] **Exit gate:** `BufferedInput` tests cover text, choices, numeric precedence, retries, CRLF, defaults, and EOF/non-TTY
+- [x] **Exit gate:** `BufferedInput` tests cover text, choices, numeric precedence, retries, CRLF, defaults, and EOF/non-TTY
 
 #### [ ] Phase 3 — CursorGuard, LiveLine, ProgressBar & Spinner
 - [ ] `CursorGuard`: `\033[?25l` / `\033[?25h` cleanup in `finally`, shutdown handler, `SIGINT` / Windows ctrl handler, double-restore guard

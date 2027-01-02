@@ -133,6 +133,27 @@ final class AskTest extends TestCase
         self::assertStringEndsWith("Choice [1]: ", $output->contents());
     }
 
+    public function testInteractiveChoiceRetriesMultipleInvalidInputs(): void
+    {
+        $output = new BufferedOutput();
+        $ask = new Ask($output, new BufferedInput(['bad', '0', '3', '2']));
+
+        self::assertSame(1, $ask->ask('Pick', ['Red', 'Blue']));
+        self::assertSame(
+            3,
+            substr_count($output->contents(), 'Please enter a number between 1 and 2.'),
+        );
+    }
+
+    public function testNonInteractiveTextReadsLine(): void
+    {
+        $output = new BufferedOutput();
+        $ask = new Ask($output, new BufferedInput(["Ada\r\n"], interactive: false));
+
+        self::assertSame('Ada', $ask->ask('Name'));
+        self::assertSame('Name: ', $output->contents());
+    }
+
     public function testNonInteractiveInvalidChoiceThrows(): void
     {
         $output = new BufferedOutput();
