@@ -26,7 +26,7 @@ final class CapabilitiesTest extends TestCase
 
     public function testTtyWithXtermUsesAnsi16AndVt100AndUnicode(): void
     {
-        $caps = Capabilities::detect(env: ['TERM' => 'xterm'], isTty: true);
+        $caps = Capabilities::detect(env: ['TERM' => 'xterm'], isTty: true, vt100: true);
 
         self::assertTrue($caps->isInteractive());
         self::assertSame(ColorDepth::Ansi16, $caps->colorDepth());
@@ -37,7 +37,7 @@ final class CapabilitiesTest extends TestCase
 
     public function testTtyTerm256ColorUsesAnsi256(): void
     {
-        $caps = Capabilities::detect(env: ['TERM' => 'xterm-256color'], isTty: true);
+        $caps = Capabilities::detect(env: ['TERM' => 'xterm-256color'], isTty: true, vt100: true);
 
         self::assertSame(ColorDepth::Ansi256, $caps->colorDepth());
         self::assertTrue($caps->supportsVt100());
@@ -48,6 +48,7 @@ final class CapabilitiesTest extends TestCase
         $caps = Capabilities::detect(
             env: ['TERM' => 'xterm-256color', 'COLORTERM' => 'truecolor'],
             isTty: true,
+            vt100: true,
         );
 
         self::assertSame(ColorDepth::TrueColor, $caps->colorDepth());
@@ -55,14 +56,14 @@ final class CapabilitiesTest extends TestCase
 
     public function testTermTrueColorEnablesTrueColor(): void
     {
-        $caps = Capabilities::detect(env: ['TERM' => 'xterm-truecolor'], isTty: true);
+        $caps = Capabilities::detect(env: ['TERM' => 'xterm-truecolor'], isTty: true, vt100: true);
 
         self::assertSame(ColorDepth::TrueColor, $caps->colorDepth());
     }
 
     public function testDumbTerminalDisablesColorVt100AndUnicode(): void
     {
-        $caps = Capabilities::detect(env: ['TERM' => 'dumb'], isTty: true);
+        $caps = Capabilities::detect(env: ['TERM' => 'dumb'], isTty: true, vt100: true);
 
         self::assertTrue($caps->isInteractive());
         self::assertSame(ColorDepth::None, $caps->colorDepth());
@@ -85,6 +86,7 @@ final class CapabilitiesTest extends TestCase
         $caps = Capabilities::detect(
             env: ['NO_COLOR' => '1', 'FORCE_COLOR' => '3', 'TERM' => 'xterm-256color'],
             isTty: true,
+            vt100: true,
         );
 
         self::assertSame(ColorDepth::None, $caps->colorDepth());
@@ -123,6 +125,7 @@ final class CapabilitiesTest extends TestCase
         $tty = Capabilities::detect(
             env: ['FORCE_COLOR' => '4', 'TERM' => 'xterm-256color'],
             isTty: true,
+            vt100: true,
         );
         $nonTty = Capabilities::detect(
             env: ['FORCE_COLOR' => '4', 'TERM' => 'xterm-256color'],
@@ -138,6 +141,7 @@ final class CapabilitiesTest extends TestCase
         $caps = Capabilities::detect(
             env: ['TERM' => 'dumb', 'FORCE_COLOR' => '3'],
             isTty: true,
+            vt100: true,
         );
 
         self::assertSame(ColorDepth::TrueColor, $caps->colorDepth());
@@ -150,6 +154,7 @@ final class CapabilitiesTest extends TestCase
         $caps = Capabilities::detect(
             env: ['TERM' => 'xterm-256color', 'CLICO_FORCE_LEGACY_CONSOLE' => '1'],
             isTty: true,
+            vt100: true,
         );
 
         self::assertTrue($caps->isLegacyConsole());
@@ -167,6 +172,7 @@ final class CapabilitiesTest extends TestCase
                 'FORCE_COLOR' => '2',
             ],
             isTty: true,
+            vt100: true,
         );
 
         self::assertTrue($caps->isLegacyConsole());
@@ -180,6 +186,7 @@ final class CapabilitiesTest extends TestCase
         $caps = Capabilities::detect(
             env: ['TERM' => 'xterm-256color', 'CLICO_ASCII_ONLY' => '1'],
             isTty: true,
+            vt100: true,
         );
 
         self::assertFalse($caps->supportsUnicode());
