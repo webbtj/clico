@@ -108,8 +108,19 @@ final class Clico
      *
      * @return string|int|null
      */
-    public function ask(string $question, array $choices = [], bool $allowCustom = false): string|int|null
-    {
-        return (new Ask($this->output, $this->input))->ask($question, $choices, $allowCustom);
+    public function ask(
+        string $question,
+        array $choices = [],
+        bool $allowCustom = false,
+        string|int|null $default = null,
+        ?float $timeoutSeconds = null,
+    ): string|int|null {
+        return (new Ask($this->output, $this->input))->ask(
+            $question,
+            $choices,
+            $allowCustom,
+            $default,
+            $timeoutSeconds,
+        );
     }
 }

@@ -4,6 +4,12 @@ Append concise dated handoff notes here at the end of every milestone (`what cha
 
 ---
 
+## 2027-01-01 — `A2.3` Ask Retries, Defaults, Non-TTY Behavior, and Timeout Hook
+- **What changed:** Extended `Ask::ask()` and `Clico::ask()` with `$default` and `$timeoutSeconds`, CR/LF normalization, an interactive validation retry loop, non-TTY invalid-choice failure, and EOF/timeout default fallback. Added `StreamInput::readLine(?float $timeoutSeconds = null)` using `stream_select()`. Added tests in `tests/Components/AskTest.php`, `tests/ClicoTest.php`, and `tests/Support/StreamInputTest.php`, and updated `README.md`, `.agents/context/roadmap.md`, and `.agents/context/session-log.md`.
+- **Tests run:** `composer validate --strict`; PHPStan level 8+; PHPUnit 12 on PHP 8.3, 8.4, and 8.5; static `strict_types`, I/O, and `mb_*` scans; Alpine `php:8.3-cli-alpine` PHPUnit run; `git diff --check`.
+- **Downstream updates:** `A2.4` can run the Phase 2 exit-gate test sweep over text, choices, numeric precedence, retries, CRLF, defaults, and EOF/non-TTY; `B8.4` can build unified timeouts on the `$timeoutSeconds` hook and timed stream reads.
+- **Next steps:** `A2.4` Phase 2 exit-gate tests.
+
 ## 2027-01-01 — `A2.2` Numbered Choices and `allowCustom`
 - **What changed:** Extended `Ask::ask()` and `Clico::ask()` with `$choices` and `$allowCustom`. Choices render as a numbered list and valid 1-based input returns a 0-based `int`; with `allowCustom`, other input returns the entered `string`; valid numbers win over custom text. Invalid choices without `allowCustom` throw until the `A2.3` retry loop. Added tests to `tests/Components/AskTest.php` and `tests/ClicoTest.php`, and updated `README.md`, `.agents/context/roadmap.md`, and `.agents/context/session-log.md`.
 - **Tests run:** `composer validate --strict`; PHPStan level 8+; PHPUnit 12 on PHP 8.3, 8.4, and 8.5; static `strict_types`, I/O, and `mb_*` scans; Alpine `php:8.3-cli-alpine` PHPUnit run; `git diff --check`.

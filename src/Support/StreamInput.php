@@ -38,8 +38,27 @@ final class StreamInput implements InputInterface
         $this->capabilities = $capabilities ?? Capabilities::detect(stream: $stream);
     }
 
-    public function readLine(): ?string
+    public function readLine(?float $timeoutSeconds = null): ?string
     {
+        if ($timeoutSeconds !== null) {
+            if (!is_finite($timeoutSeconds) || $timeoutSeconds <= 0) {
+                throw new InvalidArgumentException('Timeout must be greater than 0 seconds.');
+            }
+
+            $read = [$this->stream];
+            $write = null;
+            $except = null;
+            $seconds = (int) floor($timeoutSeconds);
+            $microseconds = (int) round(($timeoutSeconds - $seconds) * 1_000_000);
+            $ready = @stream_select($read, $write, $except, $seconds, $microseconds);
+            if ($ready === false) {
+                throw new RuntimeException('Could not wait for input.');
+            }
+            if ($ready === 0) {
+                return null;
+            }
+        }
+
         $line = fgets($this->stream);
         if ($line === false) {
             return null;

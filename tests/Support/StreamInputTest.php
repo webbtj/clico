@@ -55,6 +55,73 @@ final class StreamInputTest extends TestCase
         new StreamInput($invalid);
     }
 
+    public function testReadLineWithTimeoutReadsAvailableLine(): void
+    {
+        $pair = self::socketPair();
+        if ($pair === null) {
+            self::markTestSkipped('stream_socket_pair is not available.');
+        }
+        [$read, $write] = $pair;
+        try {
+            self::assertIsInt(fwrite($write, "beta\n"));
+            $input = new StreamInput($read, self::capabilities(false));
+
+            self::assertSame('beta', $input->readLine(1.0));
+        } finally {
+            fclose($read);
+            fclose($write);
+        }
+    }
+
+    public function testReadLineWithTimeoutReturnsNullWhenNoInputArrives(): void
+    {
+        $pair = self::socketPair();
+        if ($pair === null) {
+            self::markTestSkipped('stream_socket_pair is not available.');
+        }
+        [$read, $write] = $pair;
+        try {
+            $input = new StreamInput($read, self::capabilities(false));
+            $start = hrtime(true);
+
+            self::assertNull($input->readLine(0.02));
+
+            $elapsed = (hrtime(true) - $start) / 1_000_000_000;
+            self::assertLessThan(1.0, $elapsed);
+        } finally {
+            fclose($read);
+            fclose($write);
+        }
+    }
+
+    public function testReadLineRejectsNonPositiveTimeout(): void
+    {
+        $input = new StreamInput(self::streamWith(''), self::capabilities(false));
+
+        $this->expectException(InvalidArgumentException::class);
+        $input->readLine(0.0);
+    }
+
+    /**
+     * @return array{0: resource, 1: resource}|null
+     */
+    private static function socketPair(): ?array
+    {
+        if (!function_exists('stream_socket_pair')) {
+            return null;
+        }
+
+        $pair = @stream_socket_pair(STREAM_PF_UNIX, STREAM_SOCK_STREAM, STREAM_IPPROTO_IP);
+        if (!is_array($pair) || !isset($pair[0], $pair[1])) {
+            return null;
+        }
+        if (!is_resource($pair[0]) || !is_resource($pair[1])) {
+            return null;
+        }
+
+        return [$pair[0], $pair[1]];
+    }
+
     /**
      * @return resource
      */

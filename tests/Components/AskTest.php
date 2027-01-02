@@ -32,7 +32,7 @@ final class AskTest extends TestCase
         self::assertSame('One: Two: ', $output->contents());
     }
 
-    public function testReturnsNullAtEof(): void
+    public function testReturnsNullAtEofWithoutDefault(): void
     {
         $output = new BufferedOutput();
         $ask = new Ask($output, new BufferedInput());
@@ -112,22 +112,147 @@ final class AskTest extends TestCase
         self::assertSame('3', $ask->ask('Pick a color', ['Red', 'Blue'], allowCustom: true));
     }
 
-    public function testRejectsInvalidChoiceNumber(): void
+    public function testInteractiveInvalidChoiceRetriesUntilValid(): void
     {
         $output = new BufferedOutput();
-        $ask = new Ask($output, new BufferedInput(['3']));
+        $ask = new Ask($output, new BufferedInput(['bad', '2']));
 
-        $this->expectException(InvalidArgumentException::class);
-        $ask->ask('Pick a color', ['Red', 'Blue']);
+        self::assertSame(1, $ask->ask('Pick', ['Red', 'Blue']));
+        self::assertSame(
+            "Pick:\n  1) Red\n  2) Blue\nChoice: Please enter a number between 1 and 2.\nChoice: ",
+            $output->contents(),
+        );
     }
 
-    public function testRejectsNonNumericChoice(): void
+    public function testInteractiveInvalidChoiceThenEofReturnsDefault(): void
     {
         $output = new BufferedOutput();
-        $ask = new Ask($output, new BufferedInput(['Red']));
+        $ask = new Ask($output, new BufferedInput(['bad']));
+
+        self::assertSame(0, $ask->ask('Pick', ['Red', 'Blue'], default: 0));
+        self::assertStringEndsWith("Choice [1]: ", $output->contents());
+    }
+
+    public function testNonInteractiveInvalidChoiceThrows(): void
+    {
+        $output = new BufferedOutput();
+        $ask = new Ask($output, new BufferedInput(['bad'], interactive: false));
 
         $this->expectException(InvalidArgumentException::class);
-        $ask->ask('Pick a color', ['Red', 'Blue']);
+        $ask->ask('Pick', ['Red', 'Blue']);
+    }
+
+    public function testNonInteractiveChoiceReadsValidNumber(): void
+    {
+        $output = new BufferedOutput();
+        $ask = new Ask($output, new BufferedInput(['2'], interactive: false));
+
+        self::assertSame(1, $ask->ask('Pick', ['Red', 'Blue']));
+    }
+
+    public function testNormalizesCrlfFromInputInterface(): void
+    {
+        $output = new BufferedOutput();
+        $input = new class implements InputInterface {
+            /** @var list<string> */
+            private array $lines = ['Ada', "Grace\r\n"];
+
+            public function readLine(): ?string
+            {
+                return array_shift($this->lines);
+            }
+
+            public function isInteractive(): bool
+            {
+                return true;
+            }
+        };
+        $ask = new Ask($output, $input);
+
+        self::assertSame('Ada', $ask->ask('First'));
+        self::assertSame('Grace', $ask->ask('Second'));
+    }
+
+    public function testTextDefaultIsReturnedOnEmptyLine(): void
+    {
+        $output = new BufferedOutput();
+        $ask = new Ask($output, new BufferedInput(['']));
+
+        self::assertSame('Ada', $ask->ask('Name', default: 'Ada'));
+        self::assertSame('Name [Ada]: ', $output->contents());
+    }
+
+    public function testTextDefaultIsReturnedAtEof(): void
+    {
+        $output = new BufferedOutput();
+        $ask = new Ask($output, new BufferedInput());
+
+        self::assertSame('Ada', $ask->ask('Name', default: 'Ada'));
+    }
+
+    public function testChoiceDefaultIndexIsReturnedOnEmptyLine(): void
+    {
+        $output = new BufferedOutput();
+        $ask = new Ask($output, new BufferedInput(['']));
+
+        self::assertSame(1, $ask->ask('Pick a color', ['Red', 'Blue'], default: 1));
+        self::assertStringEndsWith("Choice [2]: ", $output->contents());
+    }
+
+    public function testChoiceDefaultTextIsReturnedWithAllowCustom(): void
+    {
+        $output = new BufferedOutput();
+        $ask = new Ask($output, new BufferedInput(['']));
+
+        self::assertSame(
+            'Green',
+            $ask->ask('Pick a color', ['Red', 'Blue'], allowCustom: true, default: 'Green'),
+        );
+        self::assertStringEndsWith("Choice or text [Green]: ", $output->contents());
+    }
+
+    public function testRejectsIntDefaultForTextPrompt(): void
+    {
+        $output = new BufferedOutput();
+        $ask = new Ask($output, new BufferedInput(['']));
+
+        $this->expectException(InvalidArgumentException::class);
+        $ask->ask('Name', default: 1);
+    }
+
+    public function testRejectsOutOfRangeChoiceDefault(): void
+    {
+        $output = new BufferedOutput();
+        $ask = new Ask($output, new BufferedInput(['']));
+
+        $this->expectException(InvalidArgumentException::class);
+        $ask->ask('Pick', ['Red', 'Blue'], default: 2);
+    }
+
+    public function testRejectsStringDefaultWithoutAllowCustom(): void
+    {
+        $output = new BufferedOutput();
+        $ask = new Ask($output, new BufferedInput(['']));
+
+        $this->expectException(InvalidArgumentException::class);
+        $ask->ask('Pick', ['Red', 'Blue'], default: 'Green');
+    }
+
+    public function testRejectsNonPositiveTimeout(): void
+    {
+        $output = new BufferedOutput();
+        $ask = new Ask($output, new BufferedInput(['Ada']));
+
+        $this->expectException(InvalidArgumentException::class);
+        $ask->ask('Name', timeoutSeconds: 0.0);
+    }
+
+    public function testAcceptsPositiveTimeoutWithBufferedInput(): void
+    {
+        $output = new BufferedOutput();
+        $ask = new Ask($output, new BufferedInput(['Ada']));
+
+        self::assertSame('Ada', $ask->ask('Name', timeoutSeconds: 1.0));
     }
 
     public function testRejectsNonStringChoices(): void

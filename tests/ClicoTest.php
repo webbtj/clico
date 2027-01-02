@@ -129,6 +129,18 @@ final class ClicoTest extends TestCase
         self::assertSame('Other', $clico->ask('Pick', ['Alpha', 'Beta'], allowCustom: true));
     }
 
+    public function testAskPassesDefaultAndTimeout(): void
+    {
+        $output = new BufferedOutput();
+        $clico = new Clico(output: $output, input: new BufferedInput(['']));
+
+        self::assertSame(
+            'Ada',
+            $clico->ask('Name', default: 'Ada', timeoutSeconds: 1.0),
+        );
+        self::assertSame('Name [Ada]: ', $output->contents());
+    }
+
     public function testHasNoMagicCallMethods(): void
     {
         $reflection = new ReflectionClass(Clico::class);

@@ -64,7 +64,7 @@ tui-test                            # Real-PTY E2E tests (Phase 4+)
 #### [ ] Phase 2 — Line-Based Ask Prompt
 - [x] `Components/Ask.php` and `$clico->ask(...)` facade shortcut using `fgets()` behind `InputInterface`
 - [x] Numbered choices returning 0-based `int` index and `allowCustom` free text returning `string`
-- [ ] CRLF normalization, validation retry loop, defaults, EOF/non-TTY behavior, and `$timeoutSeconds` hook
+- [x] CRLF normalization, validation retry loop, defaults, EOF/non-TTY behavior, and `$timeoutSeconds` hook
 - [ ] **Exit gate:** `BufferedInput` tests cover text, choices, numeric precedence, retries, CRLF, defaults, and EOF/non-TTY
 
 #### [ ] Phase 3 — CursorGuard, LiveLine, ProgressBar & Spinner
