@@ -4,6 +4,12 @@ Append concise dated handoff notes here at the end of every milestone (`what cha
 
 ---
 
+## 2027-01-01 — `A3.5` Phase 3 Exit Gate
+- **What changed:** Added narrow-terminal truncation tests for `ProgressBar` and `Spinner`, plus Spinner speed clamp boundary coverage in `tests/Components/SpinnerTest.php`. Existing coverage already covers fallback modes, validation errors, and cursor restoration. Updated `README.md` (Phase 3 heading and exit gate checked), `.agents/context/roadmap.md`, and `.agents/context/session-log.md`.
+- **Tests run:** `composer validate --strict`; PHPStan level 8+; PHPUnit 12 on PHP 8.3, 8.4, and 8.5; static `strict_types`, I/O, and `mb_*` scans; Alpine `php:8.3-cli-alpine` PHPUnit run; `tui-test` availability check; `git diff --check`.
+- **Downstream updates:** Phase 3 is complete. `A4.1` PTY fixtures are the next ready Track A item; `B6.5`, `B7.1`–`B7.2`, and later live UI work can reuse the Phase 3 components.
+- **Next steps:** `A4.1` runnable PTY fixtures in `tests/fixtures/`.
+
 ## 2027-01-01 — `A3.4` Spinner
 - **What changed:** Added `src/Components/Spinner.php` with Braille/ASCII defaults, custom frames and speed, validation, a 20 ms clamp, `tick()`, idempotent `finish()`, cursor hiding/restoration through `CursorGuard`, and fork-based `spin(callable $work, ?string $finalMessage = null)` with synchronous fallback. Added `tests/Components/SpinnerTest.php`, and updated `README.md`, `.agents/context/roadmap.md`, and `.agents/context/session-log.md`.
 - **Tests run:** `composer validate --strict`; PHPStan level 8+; PHPUnit 12 on PHP 8.3, 8.4, and 8.5; static `strict_types`, I/O, and `mb_*` scans; Alpine `php:8.3-cli-alpine` PHPUnit run; `git diff --check`.

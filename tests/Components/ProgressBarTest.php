@@ -135,6 +135,26 @@ final class ProgressBarTest extends TestCase
         );
     }
 
+    public function testNarrowTerminalTruncatesWholeFrameToWidthMinusOne(): void
+    {
+        $capabilities = self::capabilities(vt100: true, width: 6);
+        $output = new BufferedOutput($capabilities);
+        $bar = new ProgressBar(
+            $output,
+            total: 2,
+            capabilities: $capabilities,
+            barWidth: 20,
+            minIntervalMs: 0,
+        );
+
+        $bar->finish();
+
+        self::assertSame(
+            "\r\033[2K[░░░░\r\033[2K[████\n",
+            $output->contents(),
+        );
+    }
+
     public function testFinishIsIdempotent(): void
     {
         $capabilities = self::capabilities(vt100: true);

@@ -102,6 +102,36 @@ final class SpinnerTest extends TestCase
         self::assertSame(20, $spinner->intervalMs());
     }
 
+    public function testNarrowTerminalTruncatesFramesAndFinalMessage(): void
+    {
+        $capabilities = self::capabilities(vt100: true, width: 6);
+        $output = new BufferedOutput($capabilities);
+        $spinner = new Spinner(
+            $output,
+            $capabilities,
+            message: 'Working hard',
+            frames: ['a', 'b'],
+        );
+
+        self::assertSame('a', $spinner->tick());
+        self::assertSame('b', $spinner->tick());
+        $spinner->finish('abcdef');
+
+        self::assertSame(
+            "\033[?25l\r\033[2Ka Wor\r\033[2Kb Wor\r\033[2Kabcde\n\033[?25h",
+            $output->contents(),
+        );
+    }
+
+    public function testClampsAt20MsAndKeepsHigherSpeeds(): void
+    {
+        $capabilities = self::capabilities(vt100: true);
+        $output = new BufferedOutput($capabilities);
+
+        self::assertSame(20, (new Spinner($output, $capabilities, frames: ['a'], intervalMs: 20))->intervalMs());
+        self::assertSame(21, (new Spinner($output, $capabilities, frames: ['a'], intervalMs: 21))->intervalMs());
+    }
+
     public function testSpinRunsWorkAndFinishesSpinner(): void
     {
         $capabilities = self::capabilities(vt100: true);
