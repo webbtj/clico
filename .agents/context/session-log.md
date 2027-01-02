@@ -4,6 +4,12 @@ Append concise dated handoff notes here at the end of every milestone (`what cha
 
 ---
 
+## 2027-01-01 — `A3.2` LiveLine
+- **What changed:** Added `src/Components/LiveLine.php` with `start()`, `update()`, and `finish()`. It supports VT100 `\r\033[2K`, legacy `\r` padding to the previous visible width, non-TTY/dumb start-and-final lines, `hrtime(true)` throttling with `minIntervalMs` and an injectable clock, ANSI-aware `width() - 1` truncation, and validation errors. Added `tests/Components/LiveLineTest.php`, and updated `README.md`, `.agents/context/roadmap.md`, and `.agents/context/session-log.md`.
+- **Tests run:** `composer validate --strict`; PHPStan level 8+; PHPUnit 12 on PHP 8.3, 8.4, and 8.5; static `strict_types`, I/O, and `mb_*` scans; Alpine `php:8.3-cli-alpine` PHPUnit run; `git diff --check`.
+- **Downstream updates:** `A3.3` `ProgressBar` and `A3.4` `Spinner` can build on `LiveLine`; `B7.1`–`B7.2` can follow its redraw fallback conventions. `A3.3` is the next ready item.
+- **Next steps:** `A3.3` `ProgressBar`.
+
 ## 2027-01-01 — `A3.1` CursorGuard
 - **What changed:** Added `src/Support/CursorGuard.php` with `hide()`, `restore()`, and `isHidden()`. It emits `\033[?25l`/`\033[?25h` only when `Capabilities` support VT100, restores once, registers a shutdown handler, and installs `SIGINT` and Windows ctrl handlers when available. Added `tests/Support/CursorGuardTest.php`, and updated `README.md`, `.agents/context/roadmap.md`, and `.agents/context/session-log.md`.
 - **Tests run:** `composer validate --strict`; PHPStan level 8+; PHPUnit 12 on PHP 8.3, 8.4, and 8.5; static `strict_types`, I/O, and `mb_*` scans; Alpine `php:8.3-cli-alpine` PHPUnit run; `git diff --check`.

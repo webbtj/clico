@@ -20,7 +20,7 @@ Paired with the public `## Roadmap` section in `README.md`. Execute **one** item
 | Track A | Phase 0 | Repo Hygiene & v2 Baseline (`A0.1`–`A0.5`) | Complete (`A0.1`–`A0.5`) |
 | Track A | Phase 1 | Layered Core, Capabilities & Width (`A1.1`–`A1.7`) | Complete (`A1.1`–`A1.7`) |
 | Track A | Phase 2 | Line-Based `Ask` Prompt (`A2.1`–`A2.4`) | Complete (`A2.1`–`A2.4`) |
-| Track A | Phase 3 | `CursorGuard`, `LiveLine`, `ProgressBar` & `Spinner` (`A3.1`–`A3.5`) | In progress (`A3.1` complete) |
+| Track A | Phase 3 | `CursorGuard`, `LiveLine`, `ProgressBar` & `Spinner` (`A3.1`–`A3.5`) | In progress (`A3.1`–`A3.2` complete) |
 | Track A | Phase 4 | `tui-test` E2E & Cross-Platform CI (`A4.1`–`A4.4`; Windows/ConPTY on `windows-latest` CI) | Not started |
 | Track B | Phase 5 | Themes, `Span`/`TagParser`, Callouts & Verbosity (`B5.1`–`B5.4`) | Planned |
 | Track B | Phase 6 | Flow Layout, `Box`, `Table`, Widgets & `ProgressBar` Ergonomics (`B6.1`–`B6.5`) | Planned |
@@ -57,7 +57,7 @@ Paired with the public `## Roadmap` section in `README.md`. Execute **one** item
 
 ### Phase 3 — `CursorGuard`, `LiveLine`, `ProgressBar` & `Spinner`
 - [x] **A3.1** — `CursorGuard` (`\033[?25l` / `\033[?25h` cleanup in `finally`, shutdown, `SIGINT` / Windows ctrl handler, double-restore guard). Completion notes (2027-01-01): added `src/Support/CursorGuard.php` with `hide()`, `restore()`, and `isHidden()`. It writes `\033[?25l` and `\033[?25h` only when the injected or derived `Capabilities` support VT100. The cursor is hidden once, restored once (double-restore guard), and restored by a shutdown handler and the `SIGINT` and Windows ctrl handlers when available. Non-interactive and legacy consoles emit no codes. Unit tests cover idempotent hide/restore, fallback modes, signal handler registration/restoration, and shutdown cleanup in a PHP subprocess.
-- **A3.2** — `LiveLine` (VT100 `\r\033[2K`, legacy `\r` right-padded spaces, non-TTY fallback, `hrtime(true)` throttling, `width() - 1` truncation).
+- [x] **A3.2** — `LiveLine` (VT100 `\r\033[2K`, legacy `\r` right-padded spaces, non-TTY fallback, `hrtime(true)` throttling, `width() - 1` truncation). Completion notes (2027-01-01): added `src/Components/LiveLine.php` with `start()`, `update()`, and `finish()` plus `minIntervalMs` (default 33 ms) and an optional injected nanosecond clock defaulting to `hrtime(true)`. VT100 mode writes `\r\033[2K` before frames, legacy interactive consoles write `\r` with right-padding to the previous visible width, and non-TTY/dumb terminals print only start and final lines. Frames are ANSI-aware truncated to `width() - 1`, throttled updates are skipped, finish bypasses throttling, and multi-line frames or negative intervals throw `InvalidArgumentException`. Unit tests cover all fallback modes, truncation, ANSI preservation, throttling, idempotent finish, auto-start, and validation.
 - **A3.3** — `ProgressBar` (`advance()`, `setCurrent()`, `finish()`, Unicode/ASCII bars, non-TTY milestone lines).
 - **A3.4** — `Spinner` (Braille + ASCII defaults, custom frames/speeds, validation, 20 ms clamp, `tick()`, optional `pcntl_fork()` `spin()`).
 - **A3.5** — **Exit gate:** Unit tests cover fallback modes, narrow truncation, validation errors, speed clamping, and cursor restoration.
@@ -130,3 +130,4 @@ Paired with the public `## Roadmap` section in `README.md`. Execute **one** item
 | 2027-01-01 | A2.3 | `A2.4`, `B8.4` | Added CRLF cleanup, interactive retry loop, defaults, EOF/non-TTY behavior, and `$timeoutSeconds` to `Ask`/`Clico::ask()`, plus timed `StreamInput::readLine()`; `A2.3` is complete, leaving only the phase exit-gate test sweep in `A2.4`. |
 | 2027-01-01 | A2.4 | `A3.1`–`A3.5`, `B8.4` | Completed the Phase 2 exit-gate tests with extra retry and non-TTY text coverage; Phase 2 is complete and Phase 3 is the next Track A phase. |
 | 2027-01-01 | A3.1 | `A3.2`–`A3.5`, `B7.1`–`B7.2`, `B9.1` | Added `CursorGuard` under `src/Support/` for ordered cursor hiding and safe restoration; `A3.1` is complete, unblocking live redraw and animation components in Phase 3 and later terminal-state work. |
+| 2027-01-01 | A3.2 | `A3.3`–`A3.5`, `B7.1`–`B7.2` | Added `LiveLine` under `src/Components/` as the shared single-line redraw primitive with VT100, legacy, and non-TTY fallbacks plus `hrtime(true)` throttling; `A3.2` is complete, unblocking `ProgressBar` and `Spinner` live rendering. |
