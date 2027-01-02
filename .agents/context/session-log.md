@@ -4,6 +4,12 @@ Append concise dated handoff notes here at the end of every milestone (`what cha
 
 ---
 
+## 2027-01-01 — `A4.3` GitHub Actions Workflow
+- **What changed:** Added `.github/workflows/ci.yml` with `ubuntu-latest`, `macos-latest`, and `windows-latest` × PHP `8.3`–`8.5` plus experimental `8.6` cells. Jobs install Composer dependencies, run `composer validate --strict`, PHPStan, PHPUnit, install pinned `tui-test` `0.1.2`, run `php tests/e2e/run.php`, and upload `traces/` as per-matrix artifacts with `if: always()`. Updated `README.md`, `.agents/context/roadmap.md`, and `.agents/context/session-log.md`.
+- **Tests run:** `composer validate --strict`; PHPStan level 8+; PHPUnit 12 on PHP 8.3, 8.4, and 8.5; `php tests/e2e/run.php`; workflow YAML syntax validation; static `strict_types`, I/O, and `mb_*` scans; `git diff --check`.
+- **Downstream updates:** `A4.4` must confirm the new cross-platform CI is green, including `windows-latest` ConPTY with uploaded trace and SVG artifacts, then verify the Track A release baseline.
+- **Next steps:** `A4.4` Phase 4 exit gate after CI runs on GitHub.
+
 ## 2027-01-01 — `A4.2` `tui-test` Suite
 - **What changed:** Added `tests/e2e/run.php` and `tests/e2e/README.md`. The suite runs the fixtures through `tui-test` at 40x12 with `COLUMNS=40`, verifies PTY capabilities, styled color cells, `NO_COLOR` precedence, legacy/ASCII fallback, `Ask` input, narrow redraws, progress/spinner output, piped non-TTY fallback, and `Ctrl+C` cursor hide/restore. Each scenario writes a trace and SVG screenshot under `traces/<scenario>/`. Updated `README.md`, `tests/fixtures/README.md`, `.agents/context/roadmap.md`, and `.agents/context/session-log.md`.
 - **Tests run:** `composer validate --strict`; PHPStan level 8+; PHPUnit 12 on PHP 8.3, 8.4, and 8.5; `php tests/e2e/run.php` real-PTY suite; piped fixture checks; Alpine `php:8.3-cli-alpine` PHPUnit run; static `strict_types`, I/O, and `mb_*` scans; `git diff --check`.

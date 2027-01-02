@@ -77,7 +77,7 @@ php tests/e2e/run.php               # Real-PTY E2E tests (requires tui-test)
 #### [ ] Phase 4 — Real-PTY E2E (`tui-test`) & Cross-Platform CI
 - [x] Add runnable PTY fixtures in `tests/fixtures/`
 - [x] Add `tui-test` suite verifying real-PTY output and cursor restoration
-- [ ] Add GitHub Actions workflow (`ubuntu-latest`, `macos-latest`, `windows-latest` × PHP `8.3`–`8.5`, optional `8.6`) with trace & SVG screenshot artifact uploads
+- [x] Add GitHub Actions workflow (`ubuntu-latest`, `macos-latest`, `windows-latest` × PHP `8.3`–`8.5`, optional `8.6`) with trace & SVG screenshot artifact uploads
 - [ ] **Exit gate:** Cross-platform CI green and Track A release baseline verified
 
 ### Track B — Rich Components & Interactive TUI
