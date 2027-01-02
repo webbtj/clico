@@ -120,6 +120,15 @@ final class ClicoTest extends TestCase
         self::assertSame('Name: ', $output->contents());
     }
 
+    public function testAskReturnsChoiceIndexOrCustomText(): void
+    {
+        $output = new BufferedOutput();
+        $clico = new Clico(output: $output, input: new BufferedInput(['2', 'Other']));
+
+        self::assertSame(1, $clico->ask('Pick', ['Alpha', 'Beta']));
+        self::assertSame('Other', $clico->ask('Pick', ['Alpha', 'Beta'], allowCustom: true));
+    }
+
     public function testHasNoMagicCallMethods(): void
     {
         $reflection = new ReflectionClass(Clico::class);

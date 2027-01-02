@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Webbtj\Clico\Tests\Components;
 
+use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
 use Webbtj\Clico\Components\Ask;
 use Webbtj\Clico\Contracts\InputInterface;
@@ -63,5 +64,80 @@ final class AskTest extends TestCase
         self::assertSame('value-1', $ask->ask('First'));
         self::assertSame('value-2', $ask->ask('Second'));
         self::assertSame('First: Second: ', $output->contents());
+    }
+
+    public function testRendersChoicesAndReturnsZeroBasedIndex(): void
+    {
+        $output = new BufferedOutput();
+        $ask = new Ask($output, new BufferedInput(["2\r\n"]));
+
+        self::assertSame(1, $ask->ask('Pick a color', ['Red', 'Blue']));
+        self::assertSame(
+            "Pick a color:\n  1) Red\n  2) Blue\nChoice: ",
+            $output->contents(),
+        );
+    }
+
+    public function testAcceptsFirstAndLastChoiceNumbers(): void
+    {
+        $output = new BufferedOutput();
+        $ask = new Ask($output, new BufferedInput(['1', '3']));
+
+        self::assertSame(0, $ask->ask('Pick', ['A', 'B', 'C']));
+        self::assertSame(2, $ask->ask('Pick', ['A', 'B', 'C']));
+    }
+
+    public function testAllowCustomReturnsFreeText(): void
+    {
+        $output = new BufferedOutput();
+        $ask = new Ask($output, new BufferedInput(['Green']));
+
+        self::assertSame('Green', $ask->ask('Pick a color', ['Red', 'Blue'], allowCustom: true));
+        self::assertStringEndsWith('Choice or text: ', $output->contents());
+    }
+
+    public function testValidChoiceNumberWinsOverAllowCustom(): void
+    {
+        $output = new BufferedOutput();
+        $ask = new Ask($output, new BufferedInput(['2']));
+
+        self::assertSame(1, $ask->ask('Pick a color', ['Red', 'Blue'], allowCustom: true));
+    }
+
+    public function testUnmatchedNumberIsCustomTextWhenAllowed(): void
+    {
+        $output = new BufferedOutput();
+        $ask = new Ask($output, new BufferedInput(['3']));
+
+        self::assertSame('3', $ask->ask('Pick a color', ['Red', 'Blue'], allowCustom: true));
+    }
+
+    public function testRejectsInvalidChoiceNumber(): void
+    {
+        $output = new BufferedOutput();
+        $ask = new Ask($output, new BufferedInput(['3']));
+
+        $this->expectException(InvalidArgumentException::class);
+        $ask->ask('Pick a color', ['Red', 'Blue']);
+    }
+
+    public function testRejectsNonNumericChoice(): void
+    {
+        $output = new BufferedOutput();
+        $ask = new Ask($output, new BufferedInput(['Red']));
+
+        $this->expectException(InvalidArgumentException::class);
+        $ask->ask('Pick a color', ['Red', 'Blue']);
+    }
+
+    public function testRejectsNonStringChoices(): void
+    {
+        $output = new BufferedOutput();
+        $ask = new Ask($output, new BufferedInput(['1']));
+
+        $this->expectException(InvalidArgumentException::class);
+        /** @var array<array-key, mixed> $choices */
+        $choices = ['Red', 2];
+        $ask->ask('Pick a color', $choices);
     }
 }

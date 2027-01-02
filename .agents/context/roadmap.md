@@ -19,7 +19,7 @@ Paired with the public `## Roadmap` section in `README.md`. Execute **one** item
 | --- | --- | --- | --- |
 | Track A | Phase 0 | Repo Hygiene & v2 Baseline (`A0.1`–`A0.5`) | Complete (`A0.1`–`A0.5`) |
 | Track A | Phase 1 | Layered Core, Capabilities & Width (`A1.1`–`A1.7`) | Complete (`A1.1`–`A1.7`) |
-| Track A | Phase 2 | Line-Based `Ask` Prompt (`A2.1`–`A2.4`) | In progress (`A2.1` complete) |
+| Track A | Phase 2 | Line-Based `Ask` Prompt (`A2.1`–`A2.4`) | In progress (`A2.1`–`A2.2` complete) |
 | Track A | Phase 3 | `CursorGuard`, `LiveLine`, `ProgressBar` & `Spinner` (`A3.1`–`A3.5`) | Not started |
 | Track A | Phase 4 | `tui-test` E2E & Cross-Platform CI (`A4.1`–`A4.4`; Windows/ConPTY on `windows-latest` CI) | Not started |
 | Track B | Phase 5 | Themes, `Span`/`TagParser`, Callouts & Verbosity (`B5.1`–`B5.4`) | Planned |
@@ -51,7 +51,7 @@ Paired with the public `## Roadmap` section in `README.md`. Execute **one** item
 
 ### Phase 2 — Line-Based `Ask` Prompt
 - [x] **A2.1** — `Components/Ask.php` and `$clico->ask(...)` facade shortcut using `fgets()` behind `InputInterface`. Completion notes (2027-01-01): added `src/Components/Ask.php` with `Ask::ask(string $question): ?string`, which writes `"$question: "` through `OutputInterface` and reads one line through `InputInterface::readLine()` (backed by `fgets()` in `StreamInput`). Added `Clico::ask(string $question): ?string` as a typed facade shortcut. Unit tests cover prompt output, ordered reads, line normalization, EOF (`null`), interface delegation, and facade wiring.
-- **A2.2** — Numbered choices returning 0-based `int` index and `allowCustom` free text returning `string`.
+- [x] **A2.2** — Numbered choices returning 0-based `int` index and `allowCustom` free text returning `string`. Completion notes (2027-01-01): extended `Ask::ask(string $question, array $choices = [], bool $allowCustom = false): string|int|null` and the `$clico->ask(...)` shortcut. Non-empty choices render as a numbered list; a valid 1-based number returns its 0-based index, and unmatched input returns the entered string when `allowCustom` is true. Valid choice numbers win over custom text. Invalid choices without `allowCustom` throw `InvalidArgumentException` until `A2.3` adds the retry loop, and non-string options are rejected. Unit tests cover list output, index mapping, custom text, numeric precedence, unmatched numbers, EOF, and invalid options.
 - **A2.3** — CRLF normalization, validation retry loop, defaults, EOF/non-TTY behavior, and `$timeoutSeconds` hook.
 - **A2.4** — **Exit gate:** `BufferedInput` tests cover text, choices, numeric precedence, retries, CRLF, defaults, and EOF/non-TTY.
 
@@ -126,3 +126,4 @@ Paired with the public `## Roadmap` section in `README.md`. Execute **one** item
 | 2027-01-01 | A1.6 | `A1.7`, `A2.1`–`A2.4`, `A3.2`, `A3.4`, `B5.1`–`B5.3`, `B6.2`, `B6.3` | Added `Color`, `Style`, and `AnsiRenderer` under `src/Style/`; `A1.6` is complete, unblocking `A1.7` and giving styling components a depth-aware renderer. |
 | 2027-01-01 | A1.7 | `A2.1`–`A2.4`, `A3.1`–`A3.5`, `B5.3` | Added the typed `Clico` facade with injected or stream-backed output/input, capability accessors, and fluent write/render helpers; Phase 1 is complete and `A2.1` is now the next Track A item. |
 | 2027-01-01 | A2.1 | `A2.2`–`A2.4`, `B8.4` | Added `Components/Ask.php` and the `$clico->ask(...)` shortcut over `OutputInterface`/`InputInterface`; `A2.1` is complete, unblocking choice, validation, default, non-TTY, and timeout work in `A2.2`–`A2.3`. |
+| 2027-01-01 | A2.2 | `A2.3`–`A2.4`, `B8.4` | Extended `Ask` and `Clico::ask()` with numbered choices, 0-based index returns, `allowCustom` text returns, and numeric precedence; `A2.2` is complete, with `A2.3` adding the invalid-choice retry loop, defaults, non-TTY/EOF behavior, and timeout hook. |

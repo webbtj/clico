@@ -103,8 +103,13 @@ final class Clico
         return $this;
     }
 
-    public function ask(string $question): ?string
+    /**
+     * @param array<array-key, string> $choices
+     *
+     * @return string|int|null
+     */
+    public function ask(string $question, array $choices = [], bool $allowCustom = false): string|int|null
     {
-        return (new Ask($this->output, $this->input))->ask($question);
+        return (new Ask($this->output, $this->input))->ask($question, $choices, $allowCustom);
     }
 }
