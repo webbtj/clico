@@ -4,6 +4,12 @@ Append concise dated handoff notes here at the end of every milestone (`what cha
 
 ---
 
+## 2027-01-01 — `A2.1` Line-Based `Ask` Component and Facade Shortcut
+- **What changed:** Added `src/Components/Ask.php` (`Ask::ask()` writes `"$question: "` through `OutputInterface` and returns `InputInterface::readLine()` or `null` at EOF) and `Clico::ask()` as a typed shortcut. Added `tests/Components/AskTest.php`, extended `tests/ClicoTest.php`, and updated `README.md`, `.agents/context/roadmap.md`, and `.agents/context/session-log.md`.
+- **Tests run:** `composer validate --strict`; PHPStan level 8+; PHPUnit 12 on PHP 8.3, 8.4, and 8.5; static `strict_types`, I/O, and `mb_*` scans; Alpine `php:8.3-cli-alpine` PHPUnit run; `git diff --check`.
+- **Downstream updates:** `A2.2` and `A2.3` can extend `Ask` with choices, validation, defaults, non-TTY/EOF behavior, and timeout hooks; `A2.1` is complete.
+- **Next steps:** `A2.2` numbered choices with 0-based `int` return and `allowCustom` `string` return.
+
 ## 2027-01-01 — `A1.7` Thin Typed `Clico` Facade
 - **What changed:** Added `src/Clico.php` with typed constructor injection (`OutputInterface`, `InputInterface`, `Capabilities`, `Verbosity`, `OutputTarget`), default `StreamOutput`/`StreamInput` wiring, capability derivation from the output stream, accessors, and fluent `write()`, `writeln()`, and `render(Renderable)` shortcuts. Added `tests/ClicoTest.php`, and updated `README.md`, `.agents/context/roadmap.md`, and `.agents/context/session-log.md`.
 - **Tests run:** `composer validate --strict`; PHPStan level 8+; PHPUnit 12 on PHP 8.3, 8.4, and 8.5; static `strict_types`, I/O, and `mb_*` scans; Alpine `php:8.3-cli-alpine` PHPUnit run.

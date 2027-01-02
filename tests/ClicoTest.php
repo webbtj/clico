@@ -102,6 +102,24 @@ final class ClicoTest extends TestCase
         self::assertSame(ColorDepth::None, $clico->capabilities()->colorDepth());
     }
 
+    public function testAskReadsLineAndWritesPrompt(): void
+    {
+        $output = new BufferedOutput();
+        $clico = new Clico(output: $output, input: new BufferedInput(['Grace']));
+
+        self::assertSame('Grace', $clico->ask('Name'));
+        self::assertSame('Name: ', $output->contents());
+    }
+
+    public function testAskReturnsNullAtEof(): void
+    {
+        $output = new BufferedOutput();
+        $clico = new Clico(output: $output, input: new BufferedInput());
+
+        self::assertNull($clico->ask('Name'));
+        self::assertSame('Name: ', $output->contents());
+    }
+
     public function testHasNoMagicCallMethods(): void
     {
         $reflection = new ReflectionClass(Clico::class);

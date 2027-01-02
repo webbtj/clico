@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Webbtj\Clico;
 
+use Webbtj\Clico\Components\Ask;
 use Webbtj\Clico\Contracts\InputInterface;
 use Webbtj\Clico\Contracts\OutputInterface;
 use Webbtj\Clico\Contracts\Renderable;
@@ -100,5 +101,10 @@ final class Clico
         $this->output->write($renderable->render($this->capabilities));
 
         return $this;
+    }
+
+    public function ask(string $question): ?string
+    {
+        return (new Ask($this->output, $this->input))->ask($question);
     }
 }

@@ -19,7 +19,7 @@ Paired with the public `## Roadmap` section in `README.md`. Execute **one** item
 | --- | --- | --- | --- |
 | Track A | Phase 0 | Repo Hygiene & v2 Baseline (`A0.1`–`A0.5`) | Complete (`A0.1`–`A0.5`) |
 | Track A | Phase 1 | Layered Core, Capabilities & Width (`A1.1`–`A1.7`) | Complete (`A1.1`–`A1.7`) |
-| Track A | Phase 2 | Line-Based `Ask` Prompt (`A2.1`–`A2.4`) | Not started |
+| Track A | Phase 2 | Line-Based `Ask` Prompt (`A2.1`–`A2.4`) | In progress (`A2.1` complete) |
 | Track A | Phase 3 | `CursorGuard`, `LiveLine`, `ProgressBar` & `Spinner` (`A3.1`–`A3.5`) | Not started |
 | Track A | Phase 4 | `tui-test` E2E & Cross-Platform CI (`A4.1`–`A4.4`; Windows/ConPTY on `windows-latest` CI) | Not started |
 | Track B | Phase 5 | Themes, `Span`/`TagParser`, Callouts & Verbosity (`B5.1`–`B5.4`) | Planned |
@@ -50,7 +50,7 @@ Paired with the public `## Roadmap` section in `README.md`. Execute **one** item
 - [x] **A1.7** — Thin typed `Clico` facade (no magic `__call`) and Phase 1 unit + Alpine checks. Completion notes (2027-01-01): added `src/Clico.php` with typed constructor injection for `OutputInterface`, `InputInterface`, `Capabilities`, `Verbosity`, and `OutputTarget`; default construction uses `StreamOutput` and `StreamInput`. The facade exposes `output()`, `input()`, `capabilities()`, `verbosity()`, `isInteractive()`, and `width()`, plus fluent `write()`, `writeln()`, and `render(Renderable)` shortcuts. It has no `__call` or `__callStatic` methods. Unit tests cover injection, delegation, capability derivation, defaults, and absence of magic methods; Phase 1 unit and Alpine checks pass.
 
 ### Phase 2 — Line-Based `Ask` Prompt
-- **A2.1** — `Components/Ask.php` and `$clico->ask(...)` facade shortcut using `fgets()` behind `InputInterface`.
+- [x] **A2.1** — `Components/Ask.php` and `$clico->ask(...)` facade shortcut using `fgets()` behind `InputInterface`. Completion notes (2027-01-01): added `src/Components/Ask.php` with `Ask::ask(string $question): ?string`, which writes `"$question: "` through `OutputInterface` and reads one line through `InputInterface::readLine()` (backed by `fgets()` in `StreamInput`). Added `Clico::ask(string $question): ?string` as a typed facade shortcut. Unit tests cover prompt output, ordered reads, line normalization, EOF (`null`), interface delegation, and facade wiring.
 - **A2.2** — Numbered choices returning 0-based `int` index and `allowCustom` free text returning `string`.
 - **A2.3** — CRLF normalization, validation retry loop, defaults, EOF/non-TTY behavior, and `$timeoutSeconds` hook.
 - **A2.4** — **Exit gate:** `BufferedInput` tests cover text, choices, numeric precedence, retries, CRLF, defaults, and EOF/non-TTY.
@@ -125,3 +125,4 @@ Paired with the public `## Roadmap` section in `README.md`. Execute **one** item
 | 2027-01-01 | A1.5 | `A1.6`, `A1.7`, `A2.1`–`A2.4`, `A3.2`–`A3.5`, `B6.2`, `B6.3` | Added `UnicodeWidth` and `AnsiString` under `src/Support/`; `A1.5` is complete, giving all later layout and live-redraw items a single width and ANSI-aware text source. |
 | 2027-01-01 | A1.6 | `A1.7`, `A2.1`–`A2.4`, `A3.2`, `A3.4`, `B5.1`–`B5.3`, `B6.2`, `B6.3` | Added `Color`, `Style`, and `AnsiRenderer` under `src/Style/`; `A1.6` is complete, unblocking `A1.7` and giving styling components a depth-aware renderer. |
 | 2027-01-01 | A1.7 | `A2.1`–`A2.4`, `A3.1`–`A3.5`, `B5.3` | Added the typed `Clico` facade with injected or stream-backed output/input, capability accessors, and fluent write/render helpers; Phase 1 is complete and `A2.1` is now the next Track A item. |
+| 2027-01-01 | A2.1 | `A2.2`–`A2.4`, `B8.4` | Added `Components/Ask.php` and the `$clico->ask(...)` shortcut over `OutputInterface`/`InputInterface`; `A2.1` is complete, unblocking choice, validation, default, non-TTY, and timeout work in `A2.2`–`A2.3`. |
