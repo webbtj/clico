@@ -4,6 +4,12 @@ Append concise dated handoff notes here at the end of every milestone (`what cha
 
 ---
 
+## 2027-01-01 — `A1.2` Stream and Buffered I/O
+- **What changed:** Added `StreamOutput` (`STDOUT`/`STDERR`/`Auto` target resolution, explicit-stream override, LF writes, injected capabilities/verbosity), `StreamInput` (`STDIN`/stream via `fgets()` with CRLF/CR/LF normalization and EOF `null`), `BufferedOutput` (`contents()`, `clear()`, `null` stream), and `BufferedInput` (scripted lines, CRLF normalization, EOF, interactive toggle) under `src/Support/`. Added unit tests for all four classes and updated `README.md`, `.agents/context/roadmap.md`, and `.agents/context/session-log.md`.
+- **Tests run:** `composer validate --strict`; PHPStan level 8+; PHPUnit 12 on PHP 8.3, 8.4, and 8.5; static `strict_types`, I/O, and `mb_*` scans; Alpine `php:8.3-cli-alpine` PHPUnit run.
+- **Downstream updates:** `A1.5`–`A1.7`, `A2.1`–`A2.4`, `A3.1`–`A3.5`, and `B5.3` can consume the stream/buffered classes; `A1.5` is the next ready item.
+- **Next steps:** `A1.5` pure-PHP `UnicodeWidth` and `AnsiString`.
+
 ## 2026-12-31 — `A1.1` Core Contracts
 - **What changed:** Added `src/Contracts/OutputInterface.php` (`write()`, `writeln()`, `isInteractive()`, `width()`, `stream()`, `verbosity()`), `src/Contracts/InputInterface.php` (`readLine()`, `isInteractive()`), and `src/Contracts/Renderable.php` (`render(Capabilities $caps): string`). Added signature tests under `tests/Contracts/` and updated `README.md`, `.agents/context/roadmap.md`, `.agents/context/architecture.md`, and `.agents/context/session-log.md`.
 - **Tests run:** `composer validate --strict`; PHPStan level 8+; PHPUnit 12 on PHP 8.3, 8.4, and 8.5; static `strict_types`, I/O, and `mb_*` scans; Alpine `php:8.3-cli-alpine` PHPUnit run.
