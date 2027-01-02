@@ -4,6 +4,12 @@ Append concise dated handoff notes here at the end of every milestone (`what cha
 
 ---
 
+## 2027-01-01 — `A3.1` CursorGuard
+- **What changed:** Added `src/Support/CursorGuard.php` with `hide()`, `restore()`, and `isHidden()`. It emits `\033[?25l`/`\033[?25h` only when `Capabilities` support VT100, restores once, registers a shutdown handler, and installs `SIGINT` and Windows ctrl handlers when available. Added `tests/Support/CursorGuardTest.php`, and updated `README.md`, `.agents/context/roadmap.md`, and `.agents/context/session-log.md`.
+- **Tests run:** `composer validate --strict`; PHPStan level 8+; PHPUnit 12 on PHP 8.3, 8.4, and 8.5; static `strict_types`, I/O, and `mb_*` scans; Alpine `php:8.3-cli-alpine` PHPUnit run; `git diff --check`.
+- **Downstream updates:** `A3.2`–`A3.5` can use `CursorGuard` for live redraw/animation cleanup; `B7.1`–`B7.2` and `B9.1` can extend the guard for inline regions and alternate-screen state. `A3.2` is the next ready item.
+- **Next steps:** `A3.2` `LiveLine`.
+
 ## 2027-01-01 — `A2.4` Phase 2 Exit Gate
 - **What changed:** Added exit-gate tests in `tests/Components/AskTest.php` for multiple interactive retries and non-TTY text input with CRLF; existing tests cover text, choices, numeric precedence, retries, CRLF, defaults, and EOF/non-TTY through `BufferedInput`. Updated `README.md`, `.agents/context/roadmap.md`, and `.agents/context/session-log.md`.
 - **Tests run:** `composer validate --strict`; PHPStan level 8+; PHPUnit 12 on PHP 8.3, 8.4, and 8.5; static `strict_types`, I/O, and `mb_*` scans; Alpine `php:8.3-cli-alpine` PHPUnit run; `git diff --check`.
